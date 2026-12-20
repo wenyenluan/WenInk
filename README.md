@@ -6,7 +6,7 @@
 
 安裝後請搜尋 WenInk。已通過核心和隔離安裝測試，尚未驗證各 App 的實際輸入。
 
-Apple Silicon 本機版，採用臨時簽署，未經 Apple 公證。原始碼為 McBopomofo 的本機分支。原專案 README.markdown 與 Xcode 安裝程式僅供參考。
+Apple Silicon 本機版，採用臨時簽署，未經 Apple 公證。請使用上方的 WenInk 安裝包。
 
 ## 安裝與更新
 
@@ -28,3 +28,7 @@ Apple Silicon 本機版，採用臨時簽署，未經 Apple 公證。原始碼�
 ## 開發
 
 執行 `bash Yen/build.sh` 建置及測試，再用 `bash Yen/verify.sh` 驗證隔離安裝。成品在 .yen-build。詳見 [架構](ARCHITECTURE.md) 和 [相容性測試](COMPATIBILITY.md)。
+
+## 致謝
+
+感謝[小麥注音輸入法（McBopomofo）](https://github.com/openvanilla/McBopomofo)開發團隊與所有貢獻者的慷慨分享。小麥注音**完全免費**，並採用 [MIT 授權](LICENSE.txt)開源釋出，讓我們能在這份成果的基礎上開發文言 WenInk。
