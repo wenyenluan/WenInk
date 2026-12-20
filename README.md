@@ -31,4 +31,4 @@ Apple Silicon 本機版，採用臨時簽署，未經 Apple 公證。請使用�
 
 ## 致謝
 
-感謝[小麥注音輸入法（McBopomofo）](https://github.com/openvanilla/McBopomofo)開發團隊與所有貢獻者的慷慨分享。小麥注音**完全免費**，並採用 [MIT 授權](LICENSE.txt)開源釋出，讓我們能在這份成果的基礎上開發文言 WenInk。
+感謝[小麥注音輸入法（McBopomofo）](https://github.com/openvanilla/McBopomofo)開發團隊與所有貢獻者的慷慨分享，讓不會寫程式語言的我仍能在前輩的基礎上開發文言 WenInk。
