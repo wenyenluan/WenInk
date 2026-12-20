@@ -1,0 +1,9 @@
+WenInk 0.1 is a modified local fork of OpenVanilla/McBopomofo (154a553).
+See LICENSE.txt and Engine.txt for the original MIT notices.
+Open Chinese Convert (OpenCC) copyright 2010–2021 Carbo Kuo <byvoid@byvoid.com>
+and contributors. Apache License 2.0. See OpenCC.txt and OpenCC-Authors.txt.
+Selected OpenCC sources and STCharacters.txt from BYVoid/OpenCC
+be3af873de7d9ca28c274b4a917d9fcd953345cf include marisa 0.2.6 (BSD 2-clause).
+TSCharacters.ocd2 and TSPhrases.ocd2 are from ddddxxx/SwiftyOpenCC
+1d8105a0f7199c90af722bff62728050c858e777. See SwiftyOpenCC.txt.
+The historical upstream acknowledgements include libraries outside this target.
