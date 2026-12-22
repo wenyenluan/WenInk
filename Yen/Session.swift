@@ -20,6 +20,8 @@ final class Session {
     private(set) var choices = [String]()
     private(set) var index = 0
     var marked: String { grid.text + grid.reading }
+    var pendingReading: String { grid.reading }
+    func dismissChoices() { choices = []; index = 0 }
     var page: Int { index / 9 * 9 }
     var visible: ArraySlice<String> { choices.dropFirst(page).prefix(9) }
 

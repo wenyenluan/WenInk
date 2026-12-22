@@ -1,0 +1,685 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		08E29726D42A072AC82A7B4D /* DictEntry.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 95208DBBB460B3B29E768F65 /* DictEntry.cpp */; };
+		15284F2E69CF177C31933931 /* Dict.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E96E9594D797FBEF262D078 /* Dict.cpp */; };
+		1DBE9425E1161E7EB8874096 /* Conversion.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 798C83ED9ABAE09D284770CD /* Conversion.cpp */; };
+		214E7012A4A5D1D09F762DF3 /* SerializedValues.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C0C1621233816899E923C1CB /* SerializedValues.cpp */; };
+		278B560C74B0D01C123AC210 /* ByteBlockBackedDictionary.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B93FD89F122DA64C479C4C15 /* ByteBlockBackedDictionary.cpp */; };
+		301C714470F1FFA670D96F1F /* WenInkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7891AD1DDF3CD989992003BA /* WenInkApp.swift */; };
+		343E79B832F240524D5DC189 /* UserPhrasesLM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4A4448D400263422513A8A87 /* UserPhrasesLM.cpp */; };
+		40E93A4D7BCB3B0914FAE511 /* Converter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B021CB68BD6CF2EC788AB1F0 /* Converter.cpp */; };
+		437CC9F7C1213781A925FDAE /* ParselessPhraseDB.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BC8D07AC32E0FB75C3854F66 /* ParselessPhraseDB.cpp */; };
+		4FDDC36A445D2A6F4A907EF3 /* TSCharacters.ocd2 in Resources */ = {isa = PBXBuildFile; fileRef = 2131666744F04960881FF297 /* TSCharacters.ocd2 */; };
+		5C3AE26F4824BEFDD939237E /* ConversionChain.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8835E075BD8A811553188D54 /* ConversionChain.cpp */; };
+		5C55044E0B70EE6E19AEFF1A /* TextDict.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AD33FDED0B69727FE1603B8E /* TextDict.cpp */; };
+		61566DA67D8E63DE4DD6E4B2 /* Segmentation.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 71E2DEC8E5D82B4B5D6D7CE7 /* Segmentation.cpp */; };
+		639BF4791FDE1FB1CF9B6B74 /* PhraseReplacementMap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3D9D2A6FBF1A5077716D385B /* PhraseReplacementMap.cpp */; };
+		6CF39A30AE8B5832CBABDA4D /* mapper.cc in Sources */ = {isa = PBXBuildFile; fileRef = 70CFA25F987A5B128680EE8E /* mapper.cc */; };
+		6DD905574324409A7FDFBE9E /* keyset.cc in Sources */ = {isa = PBXBuildFile; fileRef = B6F79FE024E9D2E187715378 /* keyset.cc */; };
+		6FC0DE68BCF33FB48E601173 /* trie.cc in Sources */ = {isa = PBXBuildFile; fileRef = FA8099F6A467EB4586533ADD /* trie.cc */; };
+		7098CDF3DDB16486B7AC62A0 /* TouchInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 613B3EB30874C783E471FC9C /* TouchInput.swift */; };
+		70F1DCD47189901B72625333 /* Mandarin.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 724EACDE76B5FBD5E36F1F64 /* Mandarin.cpp */; };
+		79E255D31DE5086E8FE31890 /* McBopomofoLM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 804E19778F89103AC49C5455 /* McBopomofoLM.cpp */; };
+		7B4464414AFAB9AD67DD0FAE /* Lexicon.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9F9EE61D1165B247247871A0 /* Lexicon.cpp */; };
+		7B5301C038730B49DC6ACC9F /* agent.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2026B7856400CB02ED729367 /* agent.cc */; };
+		7EA37D87D11561DE3776C027 /* tail.cc in Sources */ = {isa = PBXBuildFile; fileRef = 4F02AAB51C4C8C37D8B11147 /* tail.cc */; };
+		80D62AE1478A49733A23E759 /* WenInkKeyboard.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 906380796E72F81C6584509E /* WenInkKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8CF12B8B4A3914C74190C5BF /* MaxMatchSegmentation.cpp in Sources */ = {isa = PBXBuildFile; fileRef = ED1E96E9A4A02E770A878C7C /* MaxMatchSegmentation.cpp */; };
+		8CF5EC1966E7766B529DA3B5 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9678A83D13F91E6E5CC942D6 /* Foundation.framework */; };
+		92648F13C87E0BC81D66D99B /* UTF8Util.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 79105FA52DD661BC64338C91 /* UTF8Util.cpp */; };
+		95A4E5C0AB401280ADEA4927 /* Engine.mm in Sources */ = {isa = PBXBuildFile; fileRef = 4FDD606A29A75D4AEB5D0DC8 /* Engine.mm */; };
+		962C4C425A7DAF07D57C486E /* MarisaDict.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 222AE87E8519B06EBAB375FD /* MarisaDict.cpp */; };
+		97637BBB6663ED987D2D2B80 /* UTF8Helper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = EA27D727FF3C90B14C57B1A6 /* UTF8Helper.cpp */; };
+		9CFF286BFE116CDFCD859AF3 /* MemoryMappedFile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3C258590FE80CA3CAADB4F08 /* MemoryMappedFile.cpp */; };
+		A129D6D62054BC2E5A73F97F /* DictGroup.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 20A5ED479F4B36464AA8B967 /* DictGroup.cpp */; };
+		A4751BB7D4D6D228051D0947 /* reader.cc in Sources */ = {isa = PBXBuildFile; fileRef = 871F83EC3C21AC2D124D209A /* reader.cc */; };
+		B30667E33482B81E7EF165FF /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41B05F0D3E74603C080E65E3 /* KeyboardViewController.swift */; };
+		B5A83AD4FE2EC2D5AE058C8E /* data.txt in Resources */ = {isa = PBXBuildFile; fileRef = 67D9B2983AE9CFDE8802FCEC /* data.txt */; };
+		B6159A04DF2C6EF7684D6FF9 /* bit-vector.cc in Sources */ = {isa = PBXBuildFile; fileRef = C7CE7EFB49A6E60A35A4CEBC /* bit-vector.cc */; };
+		B64036575CBD58E31D8BD7E1 /* reading_grid.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 04F7EC6FA833B3E09B0F3AFF /* reading_grid.cpp */; };
+		BF3591893F3AFDE6D505B329 /* Notices.txt in Resources */ = {isa = PBXBuildFile; fileRef = 2D0E9603A05E4A98D423432A /* Notices.txt */; };
+		BF91BA48D37D5D5B1D623B14 /* ParselessLM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 12A6A46A2721D545F2DD7E04 /* ParselessLM.cpp */; };
+		C85E8BE50BD6FA49E2BD8AC9 /* AssociatedPhrasesV2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7E60E6BFE8D18E1F58A08DC6 /* AssociatedPhrasesV2.cpp */; };
+		DA948942E19C0C3B163F85D2 /* writer.cc in Sources */ = {isa = PBXBuildFile; fileRef = 14B107F3EC55E7B1223EDBF7 /* writer.cc */; };
+		EE36B55524FDF1643A029B3F /* TSPhrases.ocd2 in Resources */ = {isa = PBXBuildFile; fileRef = C59404A3B828D046031A6A46 /* TSPhrases.ocd2 */; };
+		EFF98EAE46371960E6BD18DE /* louds-trie.cc in Sources */ = {isa = PBXBuildFile; fileRef = 6EF1DC13D62650897BED61D0 /* louds-trie.cc */; };
+		F8DC486E49F56256980C137A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9678A83D13F91E6E5CC942D6 /* Foundation.framework */; };
+		F9CBF0A5039674E4A36E0DB6 /* UTF8StringSlice.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D138910A1F9E2689346B6AC1 /* UTF8StringSlice.cpp */; };
+		FDF5104A12400B9C03B8D12E /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5612F3D14DFB4155724809C4 /* Session.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F3F37FD66CBEAC6CC60F7B85 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 50F73741B0C444490EC90420 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3BFE4022763E336FEE7F2086;
+			remoteInfo = WenInkKeyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B55364A17A7A6E1C3F58CB02 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				80D62AE1478A49733A23E759 /* WenInkKeyboard.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		04F7EC6FA833B3E09B0F3AFF /* reading_grid.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = reading_grid.cpp; path = ../Source/Engine/gramambular2/reading_grid.cpp; sourceTree = "<group>"; };
+		0CA80384D9DE426C191CA0BD /* WenInk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WenInk.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		12A6A46A2721D545F2DD7E04 /* ParselessLM.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = ParselessLM.cpp; path = ../Source/Engine/ParselessLM.cpp; sourceTree = "<group>"; };
+		14B107F3EC55E7B1223EDBF7 /* writer.cc */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = writer.cc; path = ../Yen/OpenCC/marisa/lib/marisa/grimoire/io/writer.cc; sourceTree = "<group>"; };
+		1A82FF64FDEB36D156CDF322 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = Info.plist; path = Keyboard/Info.plist; sourceTree = "<group>"; };
+		1E96E9594D797FBEF262D078 /* Dict.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = Dict.cpp; path = ../Yen/OpenCC/src/Dict.cpp; sourceTree = "<group>"; };
+		2026B7856400CB02ED729367 /* agent.cc */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = agent.cc; path = ../Yen/OpenCC/marisa/lib/marisa/agent.cc; sourceTree = "<group>"; };
+		20A5ED479F4B36464AA8B967 /* DictGroup.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = DictGroup.cpp; path = ../Yen/OpenCC/src/DictGroup.cpp; sourceTree = "<group>"; };
+		2131666744F04960881FF297 /* TSCharacters.ocd2 */ = {isa = PBXFileReference; includeInIndex = 1; name = TSCharacters.ocd2; path = ../Yen/OpenCC/TSCharacters.ocd2; sourceTree = "<group>"; };
+		222AE87E8519B06EBAB375FD /* MarisaDict.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = MarisaDict.cpp; path = ../Yen/OpenCC/src/MarisaDict.cpp; sourceTree = "<group>"; };
+		2D0E9603A05E4A98D423432A /* Notices.txt */ = {isa = PBXFileReference; includeInIndex = 1; name = Notices.txt; path = Resources/Notices.txt; sourceTree = "<group>"; };
+		3C258590FE80CA3CAADB4F08 /* MemoryMappedFile.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = MemoryMappedFile.cpp; path = ../Source/Engine/MemoryMappedFile.cpp; sourceTree = "<group>"; };
+		3D9D2A6FBF1A5077716D385B /* PhraseReplacementMap.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = PhraseReplacementMap.cpp; path = ../Source/Engine/PhraseReplacementMap.cpp; sourceTree = "<group>"; };
+		3ED8225DC0A7E220F754C5BD /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = Info.plist; path = Host/Info.plist; sourceTree = "<group>"; };
+		41B05F0D3E74603C080E65E3 /* KeyboardViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KeyboardViewController.swift; path = Keyboard/KeyboardViewController.swift; sourceTree = "<group>"; };
+		4A4448D400263422513A8A87 /* UserPhrasesLM.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = UserPhrasesLM.cpp; path = ../Source/Engine/UserPhrasesLM.cpp; sourceTree = "<group>"; };
+		4F02AAB51C4C8C37D8B11147 /* tail.cc */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = tail.cc; path = ../Yen/OpenCC/marisa/lib/marisa/grimoire/trie/tail.cc; sourceTree = "<group>"; };
+		4FDD606A29A75D4AEB5D0DC8 /* Engine.mm */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.objcpp; name = Engine.mm; path = ../Yen/Engine.mm; sourceTree = "<group>"; };
+		5612F3D14DFB4155724809C4 /* Session.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Session.swift; path = ../Yen/Session.swift; sourceTree = "<group>"; };
+		613B3EB30874C783E471FC9C /* TouchInput.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TouchInput.swift; path = Keyboard/TouchInput.swift; sourceTree = "<group>"; };
+		67D9B2983AE9CFDE8802FCEC /* data.txt */ = {isa = PBXFileReference; includeInIndex = 1; name = data.txt; path = Resources/data.txt; sourceTree = "<group>"; };
+		6EF1DC13D62650897BED61D0 /* louds-trie.cc */ = {isa = PBXFileReference; includeInIndex = 1; name = "louds-trie.cc"; path = "../Yen/OpenCC/marisa/lib/marisa/grimoire/trie/louds-trie.cc"; sourceTree = "<group>"; };
+		70CFA25F987A5B128680EE8E /* mapper.cc */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = mapper.cc; path = ../Yen/OpenCC/marisa/lib/marisa/grimoire/io/mapper.cc; sourceTree = "<group>"; };
+		71E2DEC8E5D82B4B5D6D7CE7 /* Segmentation.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = Segmentation.cpp; path = ../Yen/OpenCC/src/Segmentation.cpp; sourceTree = "<group>"; };
+		724EACDE76B5FBD5E36F1F64 /* Mandarin.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = Mandarin.cpp; path = ../Source/Engine/Mandarin/Mandarin.cpp; sourceTree = "<group>"; };
+		7891AD1DDF3CD989992003BA /* WenInkApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WenInkApp.swift; path = Host/WenInkApp.swift; sourceTree = "<group>"; };
+		79105FA52DD661BC64338C91 /* UTF8Util.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = UTF8Util.cpp; path = ../Yen/OpenCC/src/UTF8Util.cpp; sourceTree = "<group>"; };
+		798C83ED9ABAE09D284770CD /* Conversion.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = Conversion.cpp; path = ../Yen/OpenCC/src/Conversion.cpp; sourceTree = "<group>"; };
+		7E60E6BFE8D18E1F58A08DC6 /* AssociatedPhrasesV2.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = AssociatedPhrasesV2.cpp; path = ../Source/Engine/AssociatedPhrasesV2.cpp; sourceTree = "<group>"; };
+		804E19778F89103AC49C5455 /* McBopomofoLM.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = McBopomofoLM.cpp; path = ../Source/Engine/McBopomofoLM.cpp; sourceTree = "<group>"; };
+		871F83EC3C21AC2D124D209A /* reader.cc */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = reader.cc; path = ../Yen/OpenCC/marisa/lib/marisa/grimoire/io/reader.cc; sourceTree = "<group>"; };
+		8835E075BD8A811553188D54 /* ConversionChain.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = ConversionChain.cpp; path = ../Yen/OpenCC/src/ConversionChain.cpp; sourceTree = "<group>"; };
+		906380796E72F81C6584509E /* WenInkKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WenInkKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		95208DBBB460B3B29E768F65 /* DictEntry.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = DictEntry.cpp; path = ../Yen/OpenCC/src/DictEntry.cpp; sourceTree = "<group>"; };
+		9678A83D13F91E6E5CC942D6 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		9F9EE61D1165B247247871A0 /* Lexicon.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = Lexicon.cpp; path = ../Yen/OpenCC/src/Lexicon.cpp; sourceTree = "<group>"; };
+		AD33FDED0B69727FE1603B8E /* TextDict.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = TextDict.cpp; path = ../Yen/OpenCC/src/TextDict.cpp; sourceTree = "<group>"; };
+		B021CB68BD6CF2EC788AB1F0 /* Converter.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = Converter.cpp; path = ../Yen/OpenCC/src/Converter.cpp; sourceTree = "<group>"; };
+		B6F79FE024E9D2E187715378 /* keyset.cc */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = keyset.cc; path = ../Yen/OpenCC/marisa/lib/marisa/keyset.cc; sourceTree = "<group>"; };
+		B93FD89F122DA64C479C4C15 /* ByteBlockBackedDictionary.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = ByteBlockBackedDictionary.cpp; path = ../Source/Engine/ByteBlockBackedDictionary.cpp; sourceTree = "<group>"; };
+		BC8D07AC32E0FB75C3854F66 /* ParselessPhraseDB.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = ParselessPhraseDB.cpp; path = ../Source/Engine/ParselessPhraseDB.cpp; sourceTree = "<group>"; };
+		C0C1621233816899E923C1CB /* SerializedValues.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = SerializedValues.cpp; path = ../Yen/OpenCC/src/SerializedValues.cpp; sourceTree = "<group>"; };
+		C59404A3B828D046031A6A46 /* TSPhrases.ocd2 */ = {isa = PBXFileReference; includeInIndex = 1; name = TSPhrases.ocd2; path = ../Yen/OpenCC/TSPhrases.ocd2; sourceTree = "<group>"; };
+		C7CE7EFB49A6E60A35A4CEBC /* bit-vector.cc */ = {isa = PBXFileReference; includeInIndex = 1; name = "bit-vector.cc"; path = "../Yen/OpenCC/marisa/lib/marisa/grimoire/vector/bit-vector.cc"; sourceTree = "<group>"; };
+		C8A993415BDE76D450062FFD /* Engine.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Engine.h; path = ../Yen/Engine.h; sourceTree = "<group>"; };
+		D138910A1F9E2689346B6AC1 /* UTF8StringSlice.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = UTF8StringSlice.cpp; path = ../Yen/OpenCC/src/UTF8StringSlice.cpp; sourceTree = "<group>"; };
+		EA27D727FF3C90B14C57B1A6 /* UTF8Helper.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = UTF8Helper.cpp; path = ../Source/Engine/UTF8Helper.cpp; sourceTree = "<group>"; };
+		ED1E96E9A4A02E770A878C7C /* MaxMatchSegmentation.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = MaxMatchSegmentation.cpp; path = ../Yen/OpenCC/src/MaxMatchSegmentation.cpp; sourceTree = "<group>"; };
+		FA8099F6A467EB4586533ADD /* trie.cc */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = trie.cc; path = ../Yen/OpenCC/marisa/lib/marisa/trie.cc; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		066D413F9684E1FA27831481 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8CF5EC1966E7766B529DA3B5 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBF842E560C1CB719C17DE31 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F8DC486E49F56256980C137A /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		155609FD9A448B1FA70C4E1E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0CA80384D9DE426C191CA0BD /* WenInk.app */,
+				906380796E72F81C6584509E /* WenInkKeyboard.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		51CC84EBD702E71FE2CFA5D2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				8594853F886249872CE3FF7E /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		70BC16284D2698531B744A63 /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				3ED8225DC0A7E220F754C5BD /* Info.plist */,
+				7891AD1DDF3CD989992003BA /* WenInkApp.swift */,
+			);
+			name = Host;
+			sourceTree = "<group>";
+		};
+		7103DA04DFCD9338858480BD /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				7E60E6BFE8D18E1F58A08DC6 /* AssociatedPhrasesV2.cpp */,
+				B93FD89F122DA64C479C4C15 /* ByteBlockBackedDictionary.cpp */,
+				724EACDE76B5FBD5E36F1F64 /* Mandarin.cpp */,
+				804E19778F89103AC49C5455 /* McBopomofoLM.cpp */,
+				3C258590FE80CA3CAADB4F08 /* MemoryMappedFile.cpp */,
+				12A6A46A2721D545F2DD7E04 /* ParselessLM.cpp */,
+				BC8D07AC32E0FB75C3854F66 /* ParselessPhraseDB.cpp */,
+				3D9D2A6FBF1A5077716D385B /* PhraseReplacementMap.cpp */,
+				EA27D727FF3C90B14C57B1A6 /* UTF8Helper.cpp */,
+				4A4448D400263422513A8A87 /* UserPhrasesLM.cpp */,
+				04F7EC6FA833B3E09B0F3AFF /* reading_grid.cpp */,
+				4FDD606A29A75D4AEB5D0DC8 /* Engine.mm */,
+				2026B7856400CB02ED729367 /* agent.cc */,
+				70CFA25F987A5B128680EE8E /* mapper.cc */,
+				871F83EC3C21AC2D124D209A /* reader.cc */,
+				14B107F3EC55E7B1223EDBF7 /* writer.cc */,
+				6EF1DC13D62650897BED61D0 /* louds-trie.cc */,
+				4F02AAB51C4C8C37D8B11147 /* tail.cc */,
+				C7CE7EFB49A6E60A35A4CEBC /* bit-vector.cc */,
+				B6F79FE024E9D2E187715378 /* keyset.cc */,
+				FA8099F6A467EB4586533ADD /* trie.cc */,
+				798C83ED9ABAE09D284770CD /* Conversion.cpp */,
+				8835E075BD8A811553188D54 /* ConversionChain.cpp */,
+				B021CB68BD6CF2EC788AB1F0 /* Converter.cpp */,
+				1E96E9594D797FBEF262D078 /* Dict.cpp */,
+				95208DBBB460B3B29E768F65 /* DictEntry.cpp */,
+				20A5ED479F4B36464AA8B967 /* DictGroup.cpp */,
+				9F9EE61D1165B247247871A0 /* Lexicon.cpp */,
+				222AE87E8519B06EBAB375FD /* MarisaDict.cpp */,
+				ED1E96E9A4A02E770A878C7C /* MaxMatchSegmentation.cpp */,
+				71E2DEC8E5D82B4B5D6D7CE7 /* Segmentation.cpp */,
+				C0C1621233816899E923C1CB /* SerializedValues.cpp */,
+				AD33FDED0B69727FE1603B8E /* TextDict.cpp */,
+				D138910A1F9E2689346B6AC1 /* UTF8StringSlice.cpp */,
+				79105FA52DD661BC64338C91 /* UTF8Util.cpp */,
+				5612F3D14DFB4155724809C4 /* Session.swift */,
+				C8A993415BDE76D450062FFD /* Engine.h */,
+			);
+			name = Engine;
+			sourceTree = "<group>";
+		};
+		85017C70B748BDC6CC83A418 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				67D9B2983AE9CFDE8802FCEC /* data.txt */,
+				2131666744F04960881FF297 /* TSCharacters.ocd2 */,
+				C59404A3B828D046031A6A46 /* TSPhrases.ocd2 */,
+				2D0E9603A05E4A98D423432A /* Notices.txt */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		8594853F886249872CE3FF7E /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				9678A83D13F91E6E5CC942D6 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		9231960663BE53D83F262587 /* Keyboard */ = {
+			isa = PBXGroup;
+			children = (
+				1A82FF64FDEB36D156CDF322 /* Info.plist */,
+				41B05F0D3E74603C080E65E3 /* KeyboardViewController.swift */,
+				613B3EB30874C783E471FC9C /* TouchInput.swift */,
+			);
+			name = Keyboard;
+			sourceTree = "<group>";
+		};
+		F61CBA151594224300BF0820 = {
+			isa = PBXGroup;
+			children = (
+				155609FD9A448B1FA70C4E1E /* Products */,
+				51CC84EBD702E71FE2CFA5D2 /* Frameworks */,
+				70BC16284D2698531B744A63 /* Host */,
+				9231960663BE53D83F262587 /* Keyboard */,
+				7103DA04DFCD9338858480BD /* Engine */,
+				85017C70B748BDC6CC83A418 /* Resources */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3BFE4022763E336FEE7F2086 /* WenInkKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3F72E3535EDDE2EE55CA2497 /* Build configuration list for PBXNativeTarget "WenInkKeyboard" */;
+			buildPhases = (
+				F7BB84331B2E663C1F46FDD1 /* Sources */,
+				066D413F9684E1FA27831481 /* Frameworks */,
+				389AD84741E6A95B9104E49C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WenInkKeyboard;
+			productName = WenInkKeyboard;
+			productReference = 906380796E72F81C6584509E /* WenInkKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CE4FC76E2CF5DDDEFBED069E /* WenInk */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA6A189F274E6ED55D8F483D /* Build configuration list for PBXNativeTarget "WenInk" */;
+			buildPhases = (
+				4FC5212899349761E4561722 /* Sources */,
+				DBF842E560C1CB719C17DE31 /* Frameworks */,
+				AEDABBF4BF5BCC6E53E44B98 /* Resources */,
+				B55364A17A7A6E1C3F58CB02 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5C377C5C4C0312809947AEF9 /* PBXTargetDependency */,
+			);
+			name = WenInk;
+			productName = WenInk;
+			productReference = 0CA80384D9DE426C191CA0BD /* WenInk.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		50F73741B0C444490EC90420 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 7119E0486941A46F518120E6 /* Build configuration list for PBXProject "WenInk" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F61CBA151594224300BF0820;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 155609FD9A448B1FA70C4E1E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CE4FC76E2CF5DDDEFBED069E /* WenInk */,
+				3BFE4022763E336FEE7F2086 /* WenInkKeyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		389AD84741E6A95B9104E49C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B5A83AD4FE2EC2D5AE058C8E /* data.txt in Resources */,
+				4FDDC36A445D2A6F4A907EF3 /* TSCharacters.ocd2 in Resources */,
+				EE36B55524FDF1643A029B3F /* TSPhrases.ocd2 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AEDABBF4BF5BCC6E53E44B98 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BF3591893F3AFDE6D505B329 /* Notices.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4FC5212899349761E4561722 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				301C714470F1FFA670D96F1F /* WenInkApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F7BB84331B2E663C1F46FDD1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B30667E33482B81E7EF165FF /* KeyboardViewController.swift in Sources */,
+				7098CDF3DDB16486B7AC62A0 /* TouchInput.swift in Sources */,
+				C85E8BE50BD6FA49E2BD8AC9 /* AssociatedPhrasesV2.cpp in Sources */,
+				278B560C74B0D01C123AC210 /* ByteBlockBackedDictionary.cpp in Sources */,
+				70F1DCD47189901B72625333 /* Mandarin.cpp in Sources */,
+				79E255D31DE5086E8FE31890 /* McBopomofoLM.cpp in Sources */,
+				9CFF286BFE116CDFCD859AF3 /* MemoryMappedFile.cpp in Sources */,
+				BF91BA48D37D5D5B1D623B14 /* ParselessLM.cpp in Sources */,
+				437CC9F7C1213781A925FDAE /* ParselessPhraseDB.cpp in Sources */,
+				639BF4791FDE1FB1CF9B6B74 /* PhraseReplacementMap.cpp in Sources */,
+				97637BBB6663ED987D2D2B80 /* UTF8Helper.cpp in Sources */,
+				343E79B832F240524D5DC189 /* UserPhrasesLM.cpp in Sources */,
+				B64036575CBD58E31D8BD7E1 /* reading_grid.cpp in Sources */,
+				95A4E5C0AB401280ADEA4927 /* Engine.mm in Sources */,
+				7B5301C038730B49DC6ACC9F /* agent.cc in Sources */,
+				6CF39A30AE8B5832CBABDA4D /* mapper.cc in Sources */,
+				A4751BB7D4D6D228051D0947 /* reader.cc in Sources */,
+				DA948942E19C0C3B163F85D2 /* writer.cc in Sources */,
+				EFF98EAE46371960E6BD18DE /* louds-trie.cc in Sources */,
+				7EA37D87D11561DE3776C027 /* tail.cc in Sources */,
+				B6159A04DF2C6EF7684D6FF9 /* bit-vector.cc in Sources */,
+				6DD905574324409A7FDFBE9E /* keyset.cc in Sources */,
+				6FC0DE68BCF33FB48E601173 /* trie.cc in Sources */,
+				1DBE9425E1161E7EB8874096 /* Conversion.cpp in Sources */,
+				5C3AE26F4824BEFDD939237E /* ConversionChain.cpp in Sources */,
+				40E93A4D7BCB3B0914FAE511 /* Converter.cpp in Sources */,
+				15284F2E69CF177C31933931 /* Dict.cpp in Sources */,
+				08E29726D42A072AC82A7B4D /* DictEntry.cpp in Sources */,
+				A129D6D62054BC2E5A73F97F /* DictGroup.cpp in Sources */,
+				7B4464414AFAB9AD67DD0FAE /* Lexicon.cpp in Sources */,
+				962C4C425A7DAF07D57C486E /* MarisaDict.cpp in Sources */,
+				8CF12B8B4A3914C74190C5BF /* MaxMatchSegmentation.cpp in Sources */,
+				61566DA67D8E63DE4DD6E4B2 /* Segmentation.cpp in Sources */,
+				214E7012A4A5D1D09F762DF3 /* SerializedValues.cpp in Sources */,
+				5C55044E0B70EE6E19AEFF1A /* TextDict.cpp in Sources */,
+				F9CBF0A5039674E4A36E0DB6 /* UTF8StringSlice.cpp in Sources */,
+				92648F13C87E0BC81D66D99B /* UTF8Util.cpp in Sources */,
+				FDF5104A12400B9C03B8D12E /* Session.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5C377C5C4C0312809947AEF9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = WenInkKeyboard;
+			target = 3BFE4022763E336FEE7F2086 /* WenInkKeyboard */;
+			targetProxy = F3F37FD66CBEAC6CC60F7B85 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0FD23A4A484EAB271E6788C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Host/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WENINK_ID)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		410038B9A664F61485D5FC6E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"NDEBUG=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../Source/Engine",
+					"$(SRCROOT)/../Yen/OpenCC/src",
+					"$(SRCROOT)/../Yen/OpenCC/marisa/include",
+					"$(SRCROOT)/../Yen/OpenCC/marisa/lib",
+				);
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WENINK_ID).keyboard";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../Yen/Engine.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A2EB49E971C4B4C541857F2A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Host/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WENINK_ID)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A38D299D0D2BB709E5A74254 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WENINK_ID = com.wenyenluan.WenInk;
+			};
+			name = Release;
+		};
+		A6193DE1ADC415F2B836E116 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"NDEBUG=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../Source/Engine",
+					"$(SRCROOT)/../Yen/OpenCC/src",
+					"$(SRCROOT)/../Yen/OpenCC/marisa/include",
+					"$(SRCROOT)/../Yen/OpenCC/marisa/lib",
+				);
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WENINK_ID).keyboard";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../Yen/Engine.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E74C7BC2B64C7F717F5277AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WENINK_ID = com.wenyenluan.WenInk;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3F72E3535EDDE2EE55CA2497 /* Build configuration list for PBXNativeTarget "WenInkKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6193DE1ADC415F2B836E116 /* Release */,
+				410038B9A664F61485D5FC6E /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7119E0486941A46F518120E6 /* Build configuration list for PBXProject "WenInk" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E74C7BC2B64C7F717F5277AF /* Debug */,
+				A38D299D0D2BB709E5A74254 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DA6A189F274E6ED55D8F483D /* Build configuration list for PBXNativeTarget "WenInk" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2EB49E971C4B4C541857F2A /* Release */,
+				0FD23A4A484EAB271E6788C8 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 50F73741B0C444490EC90420 /* Project object */;
+}

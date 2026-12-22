@@ -1,4 +1,7 @@
+#import <TargetConditionals.h>
+#if TARGET_OS_OSX
 #import <AppKit/AppKit.h>
+#endif
 #import "Engine.h"
 #include "Mandarin/Mandarin.h"
 #include "McBopomofoLM.h"
@@ -53,7 +56,9 @@ static NSString *stringFrom(const std::string &s) {
     if (!buffer->combineKey(key)) return NO;
     if (buffer->hasToneMarker() && ![self finish]) {
         *buffer = old;
+#if TARGET_OS_OSX
         NSBeep();
+#endif
     }
     return YES;
 }

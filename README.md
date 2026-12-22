@@ -3,6 +3,10 @@
 
 一款為 macOS 打造，輕量、純粹、重視隱私的注音輸入法。
 
+**iOS v0.1.0 原始碼預覽** · [鍵盤與真機安裝指南](iOS/README.md) · [版本更新說明](iOS/CHANGELOG.md)
+
+以下下載、快捷鍵與測試結果適用於 macOS 版。
+
 ![Version](https://img.shields.io/badge/version-v0.1.1-blue)
 ![Platform](https://img.shields.io/badge/platform-macOS-black)
 ![Apple Silicon](https://img.shields.io/badge/Apple-Silicon-gray)
@@ -346,7 +350,7 @@ defaults delete local.yen.inputmethod.WenInk
 
 ### 支援 Windows 或 iOS 嗎？
 
-目前專注於 macOS 原生輸入法的開發。
+[iOS 版](iOS/README.md) 已提供 Xcode 專案，尚待真機驗證。暫無 Windows 版。
 
 ### WenInk 使用 AI 進行繁簡轉換嗎？
 
