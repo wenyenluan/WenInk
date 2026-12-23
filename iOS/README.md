@@ -1,8 +1,8 @@
 # 文言 WenInk for iOS
 
-[版本更新說明](CHANGELOG.md) · iOS 16 以上 · 原始碼預覽
+[版本更新說明](CHANGELOG.md) · iOS 16 以上 · v0.2.0 個人測試版
 
-包含試打 App 和獨立的注音鍵盤擴充套件。完整專案需連同根目錄的 Yen、Source 一起取得。尚未透過 iOS SDK 編譯或簽署，沒有 IPA，macOS 的 DMG 不能裝到 iPhone。
+包含試打 App 和獨立的注音鍵盤擴充套件。完整專案需連同根目錄的 Yen、Source 一起取得。請用自己的帳號簽署安裝，沒有通用 IPA，macOS 的 DMG 不能裝到 iPhone。
 
 ## 在自己的 iPhone 試用
 
@@ -12,7 +12,13 @@
 4. 開啟「設定 → 一般 → 鍵盤 → 鍵盤 → 新增鍵盤」，選文言 WenInk。保持「允許完整取用」關閉。
 5. 到文言的試打欄長按地球鍵，切換到文言。第三方鍵盤在部分 App 和密碼欄位可能無法使用。
 
-## 真機驗收（尚待執行）
+## 免聲調輸入
+
+直接輸入「ㄋㄧㄏㄠ」或「ㄊㄞㄨㄢ」。候選列可左右滑動，也可用箭頭翻頁。按「一聲」指定第一聲，其他聲調直接點選。「送出」確認預覽內容。若要選用個人建議，直接點候選詞。刪除一次退回一個符號。
+
+只在記憶體中處理 iOS 提供且輸入與輸出不同的詞條。可比對注音快捷碼，也會為可辨識的中文詞組建立全注音及首碼索引。系統未提供的詞條無法使用。沒有英文字母鍵，不能直接打英文快捷碼。多音字採用高頻讀音，可能與預期不同。新增文字替代後若未出現，請重新載入鍵盤。
+
+## 真機驗收
 
 - 在試打欄與備忘錄輸入「ㄍㄨㄛˊ」，上方應顯示「國」。切換「繁」到「簡」，候選字不變，點「國」只送出一次「国」。
 - 輸入「ㄊㄞˊㄨㄢ」，按一聲，再按送出，簡體模式應得到「台湾」。組字期間文字留在鍵盤預覽列。
@@ -27,4 +33,4 @@
 xcodebuild -project iOS/WenInk.xcodeproj -scheme WenInk -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-鍵盤直接讀取內附的繁體詞庫和 OpenCC 資料，無須下載。詞庫取自本專案 macOS 版的 data.txt。第三方授權見 Resources/Notices.txt。
+詞庫變更後請執行 `python3 iOS/Resources/index.py` 重建 Readings.idx，兩個檔案須同步更新。鍵盤直接讀取內附的繁體詞庫和 OpenCC 資料，無須下載。詞庫取自本專案 macOS 版的 data.txt。第三方授權見 Resources/Notices.txt。

@@ -2,7 +2,7 @@ import Foundation
 
 let folder = CommandLine.arguments[1]
 runTests(folder)
-let pad = TouchInput(session: Session(folder: folder)!, simplified: false)
+let pad = TouchInput(session: Session(folder: folder)!, simplified: false, folder: folder)!
 func type(_ s: String) {
     for key in s { precondition(pad.tap(.character(String(key))) == .update) }
 }
@@ -23,8 +23,28 @@ precondition(pad.tap(.previous) == .update && pad.page == 1)
 precondition(pad.tap(.cancel) == .update && pad.marked.isEmpty)
 type("ㄋㄧˇㄏㄠˇ")
 precondition(pad.marked == "你好")
-precondition(pad.tap(.delete) == .update && pad.marked == "你")
+for _ in 0..<3 { precondition(pad.tap(.delete) == .update) }
+precondition(pad.marked == "你")
 pad.reset()
 precondition(pad.tap(.delete) == .delete && pad.tap(.space) == .insert(" "))
 precondition(pad.tap(.enter) == .insert("\n"))
 print("PASS • touch keyboard layout, tones, paging, candidate selection, toggle, phrases, deletion, reset")
+
+for (keys, expected) in [("ㄋㄧ","你"),("ㄋㄧㄏㄠ","你好"),("ㄓㄨㄥㄍㄨㄛ","中國"),("ㄊㄞㄨㄢ","台灣"),("ㄋㄧˇㄏㄠ","你好"),("ㄒㄧㄝㄒㄧㄝ","謝謝"),("ㄨㄛㄞㄋㄧ","我愛你"),("ㄧㄣㄏㄤ","銀行")] {
+    type(keys)
+    if pad.marked != expected { print("FAIL",keys,expected,pad.marked);exit(1) }
+    pad.reset()
+}
+type("ㄋㄏ")
+precondition((1...pad.pages).contains { _ in
+    if pad.candidates.contains("你好") { return true }
+    _ = pad.tap(.next);return false
+})
+pad.reset()
+pad.loadPairs([("ink","文言輸入法"),("ㄋㄧ","你們好")])
+for s in ["ㄨㄧㄕㄖㄈ","ㄨㄣㄧㄢㄕㄨㄖㄨㄈㄚ","ㄋㄧ"] {
+    type(s)
+    if pad.candidates.first != (s == "ㄋㄧ" ? "你們好" : "文言輸入法") { print("FAIL",s,pad.candidates);exit(1) }
+    pad.reset()
+}
+print("PASS • toneless, mixed tones, initials and custom suggestions")

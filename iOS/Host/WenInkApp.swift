@@ -18,14 +18,14 @@ struct Guide: View {
                     Text("3   點下方輸入框，長按地球鍵切換到文言。")
                 }
                 Section("試打看看") {
-                    TextField("在這裡輸入 ㄍㄨㄛˊ", text: $sample, axis: .vertical)
+                    TextField("在這裡輸入 ㄍㄨㄛ", text: $sample, axis: .vertical)
                         .lineLimit(2...5).autocorrectionDisabled()
                     Text("點「繁」切換成「簡」。候選列仍顯示「國」，點選後會輸入「国」。")
-                    Text("一聲請按「一聲」。可以繼續拼下一個字，再按「送出」確認整句。")
+                    Text("可省略聲調直接連打，例如「ㄋㄧㄏㄠ」。一聲請按「一聲」。可以繼續拼下一個字，再按「送出」確認整句。")
                     Button("清空試打內容") { sample = "" }
                 }
                 Section("隱私") {
-                    Text("離線處理，不需要完整取用權。鍵盤只記住繁簡偏好。")
+                    Text("離線處理，不需要完整取用權。鍵盤只記住繁簡偏好。系統提供的文字替代詞只在記憶體內比對。")
                     NavigationLink("開源授權與致謝") {
                         ScrollView {
                             Text(Bundle.main.url(forResource: "Notices", withExtension: "txt")

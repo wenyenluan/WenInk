@@ -16,6 +16,7 @@
 		343E79B832F240524D5DC189 /* UserPhrasesLM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4A4448D400263422513A8A87 /* UserPhrasesLM.cpp */; };
 		40E93A4D7BCB3B0914FAE511 /* Converter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B021CB68BD6CF2EC788AB1F0 /* Converter.cpp */; };
 		437CC9F7C1213781A925FDAE /* ParselessPhraseDB.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BC8D07AC32E0FB75C3854F66 /* ParselessPhraseDB.cpp */; };
+		4CD9E42C66B40A3560C3E8A7 /* Readings.idx in Resources */ = {isa = PBXBuildFile; fileRef = 85756E7DDEC910031A369326 /* Readings.idx */; };
 		4FDDC36A445D2A6F4A907EF3 /* TSCharacters.ocd2 in Resources */ = {isa = PBXBuildFile; fileRef = 2131666744F04960881FF297 /* TSCharacters.ocd2 */; };
 		5C3AE26F4824BEFDD939237E /* ConversionChain.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8835E075BD8A811553188D54 /* ConversionChain.cpp */; };
 		5C55044E0B70EE6E19AEFF1A /* TextDict.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AD33FDED0B69727FE1603B8E /* TextDict.cpp */; };
@@ -39,6 +40,7 @@
 		97637BBB6663ED987D2D2B80 /* UTF8Helper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = EA27D727FF3C90B14C57B1A6 /* UTF8Helper.cpp */; };
 		9CFF286BFE116CDFCD859AF3 /* MemoryMappedFile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3C258590FE80CA3CAADB4F08 /* MemoryMappedFile.cpp */; };
 		A129D6D62054BC2E5A73F97F /* DictGroup.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 20A5ED479F4B36464AA8B967 /* DictGroup.cpp */; };
+		A2A83D01738B0EB6B12AC94C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9948F5ECB9AF08E560F4E574 /* Assets.xcassets */; };
 		A4751BB7D4D6D228051D0947 /* reader.cc in Sources */ = {isa = PBXBuildFile; fileRef = 871F83EC3C21AC2D124D209A /* reader.cc */; };
 		B30667E33482B81E7EF165FF /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41B05F0D3E74603C080E65E3 /* KeyboardViewController.swift */; };
 		B5A83AD4FE2EC2D5AE058C8E /* data.txt in Resources */ = {isa = PBXBuildFile; fileRef = 67D9B2983AE9CFDE8802FCEC /* data.txt */; };
@@ -110,11 +112,13 @@
 		798C83ED9ABAE09D284770CD /* Conversion.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = Conversion.cpp; path = ../Yen/OpenCC/src/Conversion.cpp; sourceTree = "<group>"; };
 		7E60E6BFE8D18E1F58A08DC6 /* AssociatedPhrasesV2.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = AssociatedPhrasesV2.cpp; path = ../Source/Engine/AssociatedPhrasesV2.cpp; sourceTree = "<group>"; };
 		804E19778F89103AC49C5455 /* McBopomofoLM.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = McBopomofoLM.cpp; path = ../Source/Engine/McBopomofoLM.cpp; sourceTree = "<group>"; };
+		85756E7DDEC910031A369326 /* Readings.idx */ = {isa = PBXFileReference; includeInIndex = 1; name = Readings.idx; path = Resources/Readings.idx; sourceTree = "<group>"; };
 		871F83EC3C21AC2D124D209A /* reader.cc */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = reader.cc; path = ../Yen/OpenCC/marisa/lib/marisa/grimoire/io/reader.cc; sourceTree = "<group>"; };
 		8835E075BD8A811553188D54 /* ConversionChain.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = ConversionChain.cpp; path = ../Yen/OpenCC/src/ConversionChain.cpp; sourceTree = "<group>"; };
 		906380796E72F81C6584509E /* WenInkKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WenInkKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		95208DBBB460B3B29E768F65 /* DictEntry.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = DictEntry.cpp; path = ../Yen/OpenCC/src/DictEntry.cpp; sourceTree = "<group>"; };
 		9678A83D13F91E6E5CC942D6 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		9948F5ECB9AF08E560F4E574 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Host/Assets.xcassets; sourceTree = "<group>"; };
 		9F9EE61D1165B247247871A0 /* Lexicon.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = Lexicon.cpp; path = ../Yen/OpenCC/src/Lexicon.cpp; sourceTree = "<group>"; };
 		AD33FDED0B69727FE1603B8E /* TextDict.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = TextDict.cpp; path = ../Yen/OpenCC/src/TextDict.cpp; sourceTree = "<group>"; };
 		B021CB68BD6CF2EC788AB1F0 /* Converter.cpp */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.cpp; name = Converter.cpp; path = ../Yen/OpenCC/src/Converter.cpp; sourceTree = "<group>"; };
@@ -259,6 +263,8 @@
 				9231960663BE53D83F262587 /* Keyboard */,
 				7103DA04DFCD9338858480BD /* Engine */,
 				85017C70B748BDC6CC83A418 /* Resources */,
+				9948F5ECB9AF08E560F4E574 /* Assets.xcassets */,
+				85756E7DDEC910031A369326 /* Readings.idx */,
 			);
 			sourceTree = "<group>";
 		};
@@ -339,6 +345,7 @@
 				B5A83AD4FE2EC2D5AE058C8E /* data.txt in Resources */,
 				4FDDC36A445D2A6F4A907EF3 /* TSCharacters.ocd2 in Resources */,
 				EE36B55524FDF1643A029B3F /* TSPhrases.ocd2 in Resources */,
+				4CD9E42C66B40A3560C3E8A7 /* Readings.idx in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -347,6 +354,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BF3591893F3AFDE6D505B329 /* Notices.txt in Resources */,
+				A2A83D01738B0EB6B12AC94C /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -421,16 +429,16 @@
 		0FD23A4A484EAB271E6788C8 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				INFOPLIST_FILE = Host/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(WENINK_ID)";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -446,7 +454,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"NDEBUG=1",
@@ -460,7 +468,7 @@
 				INFOPLIST_FILE = Keyboard/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lc++",
@@ -477,16 +485,16 @@
 		A2EB49E971C4B4C541857F2A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				INFOPLIST_FILE = Host/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(WENINK_ID)";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -558,7 +566,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"NDEBUG=1",
@@ -572,7 +580,7 @@
 				INFOPLIST_FILE = Keyboard/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lc++",

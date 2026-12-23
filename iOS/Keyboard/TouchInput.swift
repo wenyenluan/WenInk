@@ -13,14 +13,22 @@ final class TouchInput {
     })
 
     private let session: Session
+    private let lex: ReadingIndex
+    private var raw = ""
+    private var words = [String]()
+    private var best = ""
+    private var personal = [String: [String]]()
     var simplified: Bool
-    var marked: String { session.marked }
-    var candidates: [String] { Array(session.visible) }
-    var pages: Int { (session.choices.count + 8) / 9 }
-    var page: Int { session.page / 9 + 1 }
-    var pending: Bool { !session.pendingReading.isEmpty }
+    var preview: String { best.isEmpty ? raw : best + "  ·  " + raw }
+    var marked: String { best.isEmpty ? raw : best }
+    var candidates: [String] { Array(words.dropFirst((page-1)*9).prefix(9)) }
+    var pages: Int { (words.count + 8) / 9 }
+    private(set) var page = 1
+    var pending: Bool { raw.last.map { !ReadingIndex.tones.contains($0) } ?? false }
 
-    init(session: Session, simplified: Bool) {
+    init?(session: Session, simplified: Bool, folder: String) {
+        guard let lex = ReadingIndex(folder) else { return nil }
+        self.lex = lex
         self.session = session
         self.simplified = simplified
     }
@@ -30,54 +38,159 @@ final class TouchInput {
     }
     enum Result: Equatable { case update, insert(String), delete, invalid }
 
-    func reset() { session.cancel() }
-
-    private func suggest() {
-        if !pending && !marked.isEmpty {
-            _ = session.key("down", simplified: false)
+    // UILexicon also supplies ordinary names and words. Only index distinct pairs.
+    func loadPairs(_ pairs: [(String,String)]) {
+        personal.removeAll()
+        for (key, value) in pairs where !key.isEmpty && key != value && !value.isEmpty && value.count <= 64 {
+            if key.allSatisfy({ Self.keys[String($0)] != nil }) {
+                personal[key, default: []].insert(value, at: 0)
+            }
+            let parts = value.compactMap { lex.reverse[$0] }
+            guard parts.count == value.count else { continue }
+            personal[parts.joined(), default: []].append(value)
+            personal[String(parts.compactMap(\.first)), default: []].append(value)
         }
+        refresh()
+    }
+
+    func reset() {
+        raw = ""; best = ""; words = []; page = 1
+        lex.clear()
+    }
+
+    private func refresh() {
+        page = 1
+        let predictions = lex.predict(raw)
+        best = predictions.first ?? ""
+        var seen = Set<String>()
+        words = ((personal[raw] ?? []) + predictions).filter { seen.insert($0).inserted }
+    }
+
+    private func insert(_ word: String) -> Result {
+        let result = session.output(word, simplified: simplified)
+        reset()
+        return .insert(result)
     }
 
     func tap(_ action: Tap) -> Result {
         switch action {
-        case .toggle:
-            simplified.toggle()
-        case .cancel:
-            reset()
+        case .toggle: simplified.toggle()
+        case .cancel: reset()
         case .delete:
-            if marked.isEmpty { return .delete }
-            _ = session.key("delete", simplified: false)
-            suggest()
-        case .previous, .next:
-            guard pages > 1 else { return .update }
-            if case .previous = action {
-                _ = session.key("previous", simplified: false)
-            } else {
-                _ = session.key("next", simplified: false)
-            }
+            guard !raw.isEmpty else { return .delete }
+            raw.removeLast()
+            refresh()
+        case .previous: page = page > 1 ? page-1 : max(1,pages)
+        case .next: page = page < pages ? page+1 : 1
         case .character(let glyph):
-            guard let key = Self.keys[glyph] else { return .invalid }
-            let tone = "3467".contains(key)
-            if tone && !pending { return .invalid }
-            session.dismissChoices()
-            guard session.key(key, simplified: false) == .mark else { return .invalid }
-            if tone && pending { return .invalid }
-            suggest()
+            guard Self.keys[glyph] != nil, raw.count < 64 else { return .invalid }
+            if ReadingIndex.tones.contains(glyph) && !pending { return .invalid }
+            raw += glyph
+            refresh()
         case .space:
-            if marked.isEmpty { return .insert(" ") }
+            if raw.isEmpty { return .insert(" ") }
             if !pending { return tap(.enter) }
-            guard session.key(" ", simplified: false) == .mark else { return .invalid }
-            suggest()
+            raw += "ˉ"
+            refresh()
+            if words.isEmpty { raw.removeLast(); refresh(); return .invalid }
         case .enter:
-            if marked.isEmpty { return .insert("\n") }
-            guard case let .insert(text) = session.commit(simplified) else { return .invalid }
-            return .insert(text)
+            if raw.isEmpty { return .insert("\n") }
+            guard !best.isEmpty else { return .invalid }
+            return insert(best)
         case .candidate(let slot):
-            guard candidates.indices.contains(slot),
-                  case let .insert(text) = session.key(String(slot+1), simplified: simplified)
-            else { return .invalid }
-            return .insert(text)
+            guard candidates.indices.contains(slot) else { return .invalid }
+            return insert(candidates[slot])
         }
         return .update
+    }
+}
+
+// Read only the rows matching a phonetic key. Hash hits must also match the
+// spelling and every supplied tone. The sorted offset file is built offline.
+private final class ReadingIndex {
+    static let tones = "ˉˊˇˋ˙"
+    let data, index: Data
+    let count: Int
+    private(set) var reverse = [Character:String]()
+    struct Hit {
+        let word: String
+        let score: Double
+    }
+    private var prefixes = [String:Hit]()
+    func clear() { prefixes.removeAll(keepingCapacity: false) }
+
+    init?(_ folder: String) {
+        func load(_ name: String) -> Data? {
+            try? Data(contentsOf: URL(fileURLWithPath: folder + "/" + name), options: .mappedIfSafe)
+        }
+        guard let data = load("data.txt"), let index = load("Readings.idx"), index.count >= 8 else { return nil }
+        self.data = data
+        self.index = index
+        count = Int(index.number(0))
+        let start = 8 + count * 8
+        guard index.number(4) == data.count, start <= index.count else { return nil }
+        for line in String(decoding: index[start...], as: UTF8.self).split(separator: "\n") {
+            if let c = line.first { reverse[c] = String(line.dropFirst(2)) }
+        }
+    }
+
+    private func matches(_ raw: String, initials: Bool) -> [Hit] {
+        let key = raw.filter { !Self.tones.contains($0) }
+        guard !key.isEmpty else { return [] }
+        let hash = key.utf8.reduce(UInt32(2166136261)) { ($0 ^ UInt32($1)) &* 16777619 }
+        var lo = 0, hi = count
+        while lo < hi {
+            let mid = (lo + hi) / 2
+            if index.number(8+mid*8) < hash { lo = mid+1 } else { hi = mid }
+        }
+        var result = [Hit]()
+        while lo < count && index.number(8+lo*8) == hash {
+            let pos = Int(index.number(12+lo*8))
+            lo += 1
+            guard pos < data.count, let end = data[pos...].firstIndex(of: 10) else { continue }
+            let row = String(decoding: data[pos..<end], as: UTF8.self).split(separator: " ")
+            guard row.count == 3, let score = Double(row[2]) else { continue }
+            var rest = raw[...]
+            let parts = row[0].split(separator: "-")
+            for part in parts {
+                let toned = Self.tones.contains(part.last!)
+                let sound = toned ? part.dropLast() : part
+                guard rest.hasPrefix(sound) else { rest = "!"; break }
+                rest = rest.dropFirst(sound.count)
+                if let tone = rest.first, Self.tones.contains(tone) {
+                    guard tone == (toned ? part.last! : "ˉ") else { rest = "!"; break }
+                    rest = rest.dropFirst()
+                }
+            }
+            if rest.isEmpty {
+                result.append(Hit(word:String(row[1]),score:score))
+            } else if initials && raw == key && String(parts.compactMap(\.first)) == key {
+                result.append(Hit(word:String(row[1]),score:score - 9))
+            }
+        }
+        return result
+    }
+
+    // Keep the best path up to each boundary and rank alternate endings.
+    func predict(_ raw: String) -> [String] {
+        if raw.isEmpty { clear(); return [] }
+        prefixes = prefixes.filter { raw.hasPrefix($0.key) && $0.key != raw }
+        var hits = matches(raw, initials:true)
+        for (prefix, head) in prefixes {
+            let suffix = String(raw.dropFirst(prefix.count))
+            if suffix.count > 24 || Self.tones.contains(suffix.first!) { continue }
+            for tail in matches(suffix, initials:false) {
+                hits.append(Hit(word:head.word + tail.word, score:head.score + tail.score - 1.8))
+            }
+        }
+        hits.sort { $0.score == $1.score ? $0.word < $1.word : $0.score > $1.score }
+        prefixes[raw] = hits.first
+        return hits.map(\.word)
+    }
+}
+
+private extension Data {
+    func number(_ i: Int) -> UInt32 {
+        withUnsafeBytes { UInt32(littleEndian: $0.loadUnaligned(fromByteOffset:i,as:UInt32.self)) }
     }
 }

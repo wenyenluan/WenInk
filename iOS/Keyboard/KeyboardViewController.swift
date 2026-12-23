@@ -42,7 +42,14 @@ final class KeyboardViewController: UIInputViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         if let folder = Bundle.main.resourcePath, let engine = Session(folder: folder) {
-            pad = TouchInput(session: engine, simplified: UserDefaults.standard.bool(forKey: preference))
+            pad = TouchInput(session: engine, simplified: UserDefaults.standard.bool(forKey: preference), folder: folder)
+            requestSupplementaryLexicon { [weak self] lexicon in
+                let pairs = lexicon.entries.map { ($0.userInput, $0.documentText) }
+                DispatchQueue.main.async {
+                    self?.pad?.loadPairs(pairs)
+                    self?.render()
+                }
+            }
         }
         let board = UIStackView()
         board.axis = .vertical
@@ -80,7 +87,27 @@ final class KeyboardViewController: UIInputViewController {
             style(b, "", .candidate(i))
             return b
         }
-        board.addArrangedSubview(row([previous] + slots + [nextPage]))
+        let strip = UIScrollView()
+        strip.showsHorizontalScrollIndicator = false
+        let items = row(slots, equal: false)
+        items.translatesAutoresizingMaskIntoConstraints = false
+        strip.addSubview(items)
+        NSLayoutConstraint.activate([
+            items.topAnchor.constraint(equalTo: strip.contentLayoutGuide.topAnchor),
+            items.bottomAnchor.constraint(equalTo: strip.contentLayoutGuide.bottomAnchor),
+            items.leadingAnchor.constraint(equalTo: strip.contentLayoutGuide.leadingAnchor),
+            items.trailingAnchor.constraint(equalTo: strip.contentLayoutGuide.trailingAnchor),
+            items.heightAnchor.constraint(equalTo: strip.frameLayoutGuide.heightAnchor)
+        ])
+        for button in slots {
+            button.setContentCompressionResistancePriority(.required, for: .horizontal)
+            let minWidth = button.widthAnchor.constraint(greaterThanOrEqualToConstant:36)
+            minWidth.priority = .defaultHigh
+            minWidth.isActive = true
+        }
+        previous.widthAnchor.constraint(equalToConstant:30).isActive = true
+        nextPage.widthAnchor.constraint(equalToConstant:30).isActive = true
+        board.addArrangedSubview(row([previous,strip,nextPage],equal:false))
         for (symbols, _) in TouchInput.rows {
             let buttons = symbols.map { symbol -> UIButton in
                 let b = UIButton(type: .system)
@@ -140,7 +167,7 @@ final class KeyboardViewController: UIInputViewController {
     private func render() {
         guard let pad else { preview.text = "詞庫無法載入，請切換鍵盤"; return }
         let idle = pad.marked.isEmpty
-        preview.text = idle ? "  文言  WenInk" : "  " + pad.marked
+        preview.text = idle ? "  文言  WenInk" : "  " + pad.preview
         preview.textColor = idle ? .secondaryLabel : .label
         mode.setTitle(pad.simplified ? "簡" : "繁", for: .normal)
         mode.accessibilityLabel = pad.simplified ? "簡體輸出，點一下切換" : "繁體輸出，點一下切換"
@@ -149,9 +176,10 @@ final class KeyboardViewController: UIInputViewController {
         let candidates = pad.candidates
         for (i, b) in slots.enumerated() {
             b.isEnabled = i < candidates.count
-            b.setTitle(b.isEnabled ? candidates[i] : "", for: .normal)
-            b.alpha = b.isEnabled ? 1 : 0
+            b.setTitle(b.isEnabled ? " " + candidates[i] + " " : "", for: .normal)
+            b.isHidden = !b.isEnabled
         }
+        (slots.first?.superview?.superview as? UIScrollView)?.contentOffset = .zero
         for b in [previous, nextPage] {
             b.isEnabled = pad.pages > 1
             b.alpha = b.isEnabled ? 1 : 0
