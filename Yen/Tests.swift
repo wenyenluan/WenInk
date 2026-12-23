@@ -51,5 +51,40 @@ func runTests(_ folder: String) {
     mode.appID = "A"
     mode.togglePin()
     check(!mode.simplified)
+    mode.toggle()
+    mode.appID = "B"
+    mode.togglePin()
+    mode.toggle()
+    check(!mode.simplified && OutputMode(defaults: prefs, appID: "A").simplified)
+    check(!OutputMode(defaults: prefs, appID: "B").simplified)
+    let smart = Session(folder: folder, phrases: "燕字 ㄧㄢˋ-ㄗˋ\n", smart: true)!
+    check(smart.predicting)
+    func enter(_ keys: String) {
+        for k in keys { check(smart.key(String(k), simplified: true) == .mark) }
+    }
+    for keys in ["sucl", "su3cl", "su3cl3"] {
+        enter(keys)
+        check(smart.marked == "你好" && smart.key("return", simplified: true) == .insert("你好"))
+    }
+    enter("sc")
+    check(smart.choices.contains("你好"))
+    check(smart.key("escape", simplified: true) == .mark && smart.commit(true) == .pass)
+    enter("5j/eji")
+    check(smart.marked == "中國" && smart.commit(true) == .insert("中国"))
+    enter("w96j0 ")
+    check(smart.commit(false) == .insert("台灣"))
+    enter("u0y4")
+    check(smart.commit(false) == .insert("燕字"))
+    enter("eji6")
+    check(smart.choices.contains("國") && !smart.choices.contains("国"))
+    check(smart.key("down", simplified: true) == .mark && smart.selecting)
+    check(smart.key("1", simplified: true) == .insert("国") && smart.marked.isEmpty)
+    enter("sucl")
+    check(smart.key("delete", simplified: false) == .mark && smart.preview == "ㄋㄧㄏ")
+    smart.cancel()
+    check(smart.key(" ", simplified: true) == .pass)
+    let protected = "https://example.org/台灣?詞=國語 測試@例子.tw"
+    check(smart.output("聯絡 " + protected, simplified: true) == "联络 " + protected)
+    print("PASS • Mac smart input, mixed tones, initials, user phrases, app isolation and URL protection")
     print("PASS • OpenCC, mixed text, Zhuyin, selection, cancellation, commits, user phrases, app preferences")
 }

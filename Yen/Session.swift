@@ -19,17 +19,27 @@ final class Session {
     private let converter: YTConverter
     private(set) var choices = [String]()
     private(set) var index = 0
-    var marked: String { grid.text + grid.reading }
+    private var pad: TouchInput?
+    private(set) var selecting = false
+    var predicting: Bool { pad != nil }
+    var marked: String { pad?.marked ?? (grid.text + grid.reading) }
+    var preview: String? { pad?.raw }
+    private static let glyphs = Dictionary(uniqueKeysWithValues: TouchInput.keys.map { ($1, $0) })
     var pendingReading: String { grid.reading }
     func dismissChoices() { choices = []; index = 0 }
     var page: Int { index / 9 * 9 }
     var visible: ArraySlice<String> { choices.dropFirst(page).prefix(9) }
 
-    init?(folder: String, phrases: String? = nil) {
+    init?(folder: String, phrases: String? = nil, smart: Bool = false) {
         guard let g = YTGrid(dataPath: folder + "/data.txt", phrases: phrases),
               let c = YTConverter(folder: folder) else { return nil }
         grid = g
         converter = c
+        if smart {
+            pad = TouchInput(folder: folder, output: { [weak self] word, simplified in
+                self?.output(word, simplified: simplified) ?? word
+            }, phrases: phrases)
+        }
     }
 
     // Protect addresses including internationalized path and mailbox components.
@@ -55,11 +65,19 @@ final class Session {
     func cancel() {
         choices = []
         index = 0
+        selecting = false
+        pad?.reset()
         grid.reset()
     }
 
     func commit(_ simplified: Bool, passing: Bool = false) -> Effect {
         guard !marked.isEmpty else { return .pass }
+        if let pad {
+            pad.simplified = simplified
+            guard case let .insert(text) = pad.tap(.enter) else { return .reject }
+            cancel()
+            return passing ? .insertThenPass(text) : .insert(text)
+        }
         guard grid.finish() else { return .reject }
         let text = output(grid.text, simplified: simplified)
         cancel()
@@ -70,6 +88,31 @@ final class Session {
         if k == "escape" {
             guard !marked.isEmpty else { return .pass }
             cancel()
+            return .mark
+        }
+        if let pad, !selecting || k == "delete" {
+            let tap: TouchInput.Tap
+            if k == "delete" {
+                guard !marked.isEmpty else { return .pass }
+                tap = .delete
+            } else if k == "return" {
+                return commit(simplified)
+            } else if k == "down" || (k == " " && !pad.pending) {
+                guard !choices.isEmpty else { return marked.isEmpty ? .pass : .reject }
+                selecting = true
+                return .mark
+            } else if k == " " {
+                tap = .space
+            } else if let glyph = Self.glyphs[k] {
+                if marked.isEmpty && "ˇˋˊ˙".contains(glyph) { return .pass }
+                tap = .character(glyph)
+            } else {
+                return commit(simplified, passing: true)
+            }
+            guard pad.tap(tap) == .update else { return .reject }
+            selecting = false
+            choices = pad.words
+            index = 0
             return .mark
         }
         if k == "delete" {
@@ -88,6 +131,11 @@ final class Session {
                 if k != "return" {
                     guard let n = Int(k), (1...9).contains(n), page+n <= choices.count else { return .reject }
                     index = page+n-1
+                }
+                if pad != nil {
+                    let word = output(choices[index], simplified: simplified)
+                    cancel()
+                    return .insert(word)
                 }
                 guard grid.select(index) else { return .reject }
                 return commit(simplified)

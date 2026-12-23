@@ -47,6 +47,7 @@ private final class Palette {
 final class WenInkController: IMKInputController {
     private var mode = OutputMode(defaults: .standard)
     private var english = false
+    private var smart: Bool { !UserDefaults.standard.bool(forKey: "exactOnly") }
     private var session: Session?
     private let palette = Palette()
     private let replacement = NSRange(location: NSNotFound, length: NSNotFound)
@@ -57,8 +58,9 @@ final class WenInkController: IMKInputController {
         mode.appID = (client as? IMKTextInput)?.bundleIdentifier() ?? NSWorkspace.shared.frontmostApplication?.bundleIdentifier
         let path = FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent("Library/Application Support/WenInk/UserPhrases.txt")
-        session = Session(folder: folder, phrases: try? String(contentsOf: path, encoding: .utf8))
+        session = Session(folder: folder, phrases: try? String(contentsOf: path, encoding: .utf8), smart: smart)
         english = false
+        if mode.pinned { refresh(client as? IMKTextInput) }
     }
     override func deactivateServer(_ client: Any!) {
         commitComposition(client)
@@ -82,10 +84,18 @@ final class WenInkController: IMKInputController {
         item.keyEquivalentModifierMask = [.control,.command]
         let pin = menu.addItem(withTitle: "記住此 App 的繁簡設定", action: #selector(pinApp(_:)), keyEquivalent: "")
         pin.state = mode.pinned ? .on : .off
+        let prediction = menu.addItem(withTitle: "智慧注音（可省略聲調）", action: #selector(togglePrediction(_:)), keyEquivalent: "")
+        prediction.state = session?.predicting == true ? .on : .off
         let latin = menu.addItem(withTitle: "英文直通 ABC", action: #selector(toggleEnglish(_:)), keyEquivalent: "e")
         latin.keyEquivalentModifierMask = [.control,.command]
         latin.state = english ? .on : .off
         return menu
+    }
+    @objc func togglePrediction(_ sender: Any?) {
+        guard session?.marked.isEmpty != false else { NSSound.beep(); return }
+        UserDefaults.standard.set(smart, forKey: "exactOnly")
+        palette.hide()
+        activateServer(client())
     }
     @objc func toggleOutput(_ sender: Any?) {
         mode.toggle()
@@ -103,6 +113,9 @@ final class WenInkController: IMKInputController {
     private func refresh(_ input: IMKTextInput?) {
         var lines = [status]
         if let session, !session.choices.isEmpty {
+            if let raw = session.preview {
+                lines.append(raw + (session.selecting ? "  ·  1–9 選字" : "  ·  ↓ 選字"))
+            }
             for i in session.visible.indices {
                 lines.append((i == session.index ? "▸ " : "   ") + "\(i-session.page+1)   \(session.choices[i])")
             }

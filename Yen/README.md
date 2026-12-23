@@ -1,18 +1,25 @@
 # 文言 WenInk for macOS
 
-[回首頁](../README.md) · [iPhone 安裝指南](../iOS/README.md) · [macOS v0.1.1 更新說明](https://github.com/wenyenluan/WenInk/releases/tag/v0.1.1)
+[回首頁](../README.md) · [iPhone 安裝指南](../iOS/README.md) · [macOS v0.2.0 更新說明](https://github.com/wenyenluan/WenInk/releases/tag/v0.2.0)
+
+## 智慧注音
+
+Mac 和 iPhone 都能直接連打 `ㄋㄧㄏㄠ`、混用聲調 `ㄋㄧˇㄏㄠ`，或用 `ㄋㄏ` 找「你好」。候選字維持繁體，送出時才依設定轉換。
+
+- **Mac** 直接按 Return 送出首選。要挑其他候選字，先按 ↓ 再按 1–9。組字結束後，可在輸入法選單取消「智慧注音（可省略聲調）」切回原本的精確模式。
+- **iPhone** 點選候選字或按 ↵ 送出，長按空格切換繁簡。iPhone 記住上一次的輸出模式，Mac 可另為各 App 設定偏好。
 
 ## 在 Mac 安裝
 
 **Apple Silicon Mac · macOS 13 以上**（建置目標）
 
-1. [下載 WenInk v0.1.1 安裝檔（DMG，約 2.4 MB）](https://github.com/wenyenluan/WenInk/releases/download/v0.1.1/WenInk-0.1.dmg)，按兩下開啟。
+1. [下載 WenInk v0.2.0 安裝檔（DMG，約 4.2 MB）](https://github.com/wenyenluan/WenInk/releases/download/v0.2.0/WenInk-macOS-0.2.0.dmg)，按兩下開啟。
 2. 在 Finder 按 `⇧ ⌘ G`，輸入 `~/Library/Input Methods/`，按 Return。
 3. 將磁碟映像檔內的 `WenInk.app` 拖進剛開啟的資料夾。退出磁碟映像檔，登出再登入 macOS。
 4. 開啟「系統設定 → 鍵盤 → 文字輸入 → 編輯」，按「＋」，搜尋 `WenInk` 並加入「文言 WenInk 注音」。
 5. 從選單列切換到文言。按 **`⌃ ⌘ G`** 切換繁簡，按 **`⌃ ⌘ E`** 切換英文直通模式。
 
-> DMG 內的資料夾捷徑指向開發者的家目錄，請使用步驟 2 的路徑。目前版本尚未經 Apple 公證，macOS 可能顯示安全提示。
+> 目前版本尚未經 Apple 公證，macOS 可能顯示安全提示。
 
 ## 🔄 更新方式
 1. 將目前輸入法切換至 ABC 或其他輸入法。
@@ -54,7 +61,7 @@
 - 無 AI 模型依賴
 - 無背景網路服務
 - 可與小麥注音輸入法共存
-- DMG 安裝包約 2.4 MB
+- DMG 安裝包約 4.2 MB
 ---
 
 ## 📝 輸入效果
@@ -94,7 +101,7 @@
 | `⌃ ⌘ G` | 切換繁體／簡體輸出 |
 | `⌃ ⌘ E` | 切換英文直通模式 |
 | `Space` | 確認一聲、開啟候選字或翻頁 |
-| `↓` | 開啟候選字 |
+| `↓` | 進入選字模式 |
 | `←` `→` `↑` `↓` | 移動候選字選取位置 |
 | `1–9` | 選擇候選字 |
 | `Return` | 確認並送出文字 |
@@ -336,6 +343,8 @@ git clone https://github.com/wenyenluan/WenInk.git
 cd WenInk
 ```
 
+建置時請保留 iOS 目錄，兩平台共用 TouchInput.swift 和索引產生工具。
+
 ### 建置應用程式
 
 ```bash
@@ -425,6 +434,13 @@ bash Yen/verify.sh
 ---
 
 ## 📋 版本紀錄
+
+### v0.2.0
+
+- 新增免聲調連打、混合聲調與首碼簡拼，使用和 iPhone 相同的預測邏輯。
+- 智慧模式可比對整段自訂詞讀音，原有精確注音可由選單切回。
+- 啟用已記住偏好的 App 時顯示繁簡狀態。
+- DMG 改附手動安裝說明，移除綁定特定帳號的資料夾捷徑。
 
 ### v0.1.1
 

@@ -12,10 +12,10 @@ final class TouchInput {
         zip(row.0, row.1).map { (String($0.0), String($0.1)) }
     })
 
-    private let session: Session
+    private let output: (String, Bool) -> String
     private let lex: ReadingIndex
     private(set) var raw = ""
-    private var words = [String]()
+    private(set) var words = [String]()
     private var best = ""
     private var personal = [String: [String]]()
     var simplified: Bool
@@ -29,8 +29,42 @@ final class TouchInput {
     init?(session: Session, simplified: Bool, folder: String) {
         guard let lex = ReadingIndex(folder) else { return nil }
         self.lex = lex
-        self.session = session
+        self.output = session.output
         self.simplified = simplified
+    }
+
+    // The Mac adapter owns this pad. Capture only the converter, not the adapter.
+    init?(folder: String, output: @escaping (String, Bool) -> String, phrases: String?) {
+        guard let lex = ReadingIndex(folder) else { return nil }
+        self.lex = lex
+        self.output = output
+        simplified = false
+        for line in (phrases ?? "").split(separator: "\n") {
+            let fields = line.split(whereSeparator: { $0.isWhitespace })
+            guard fields.count >= 2, !fields[0].hasPrefix("#") else { continue }
+            let sounds = fields[1].split(separator: "-").map { part in
+                ReadingIndex.tones.contains(part.last!) ? String(part) : String(part) + "ˉ"
+            }
+            let key = sounds.joined().filter { !ReadingIndex.tones.contains($0) }
+            if !key.isEmpty { userWords[key, default: []].append((sounds, String(fields[0]))) }
+        }
+    }
+
+    private var userWords = [String: [([String], String)]]()
+    private func matchingPhrases() -> [String] {
+        let key = raw.filter { !ReadingIndex.tones.contains($0) }
+        return (userWords[key] ?? []).compactMap { sounds, word in
+            var rest = raw[...]
+            for sound in sounds {
+                guard rest.hasPrefix(sound.dropLast()) else { return nil }
+                rest = rest.dropFirst(sound.count - 1)
+                if let tone = rest.first, ReadingIndex.tones.contains(tone) {
+                    guard tone == sound.last else { return nil }
+                    rest = rest.dropFirst()
+                }
+            }
+            return rest.isEmpty ? word : nil
+        }
     }
 
     enum Tap {
@@ -60,14 +94,14 @@ final class TouchInput {
 
     private func refresh() {
         page = 1
-        let predictions = lex.predict(raw)
+        let predictions = matchingPhrases() + lex.predict(raw)
         best = predictions.first ?? ""
         var seen = Set<String>()
         words = ((personal[raw] ?? []) + predictions).filter { seen.insert($0).inserted }
     }
 
     private func insert(_ word: String) -> Result {
-        let result = session.output(word, simplified: simplified)
+        let result = output(word, simplified)
         reset()
         return .insert(result)
     }

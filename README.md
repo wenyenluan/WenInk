@@ -6,24 +6,31 @@
 
 | 你的裝置 | 安裝方式 | 切換繁簡 |
 | --- | --- | --- |
-| **Mac** · macOS v0.1.1 | [下載 DMG](https://github.com/wenyenluan/WenInk/releases/download/v0.1.1/WenInk-0.1.dmg) · [安裝步驟](#在-mac-安裝) | 按 `⌃ ⌘ G` |
+| **Mac** · macOS v0.2.0 | [下載 DMG](https://github.com/wenyenluan/WenInk/releases/download/v0.2.0/WenInk-macOS-0.2.0.dmg) · [安裝步驟](#在-mac-安裝) | 按 `⌃ ⌘ G` |
 | **iPhone** · iOS v0.2.1 測試版 | [用 Mac 和 Xcode 安裝](iOS/README.md) | 長按空格鍵 |
 
 **只有 iPhone 也能安裝嗎？** 目前需要在 Mac 上用 Xcode 簽署並安裝，尚未提供 App Store 或 TestFlight 下載。GitHub Releases 裡的 DMG 僅供 Mac 使用。
+
+## 智慧注音
+
+Mac 和 iPhone 都能直接連打 `ㄋㄧㄏㄠ`、混用聲調 `ㄋㄧˇㄏㄠ`，或用 `ㄋㄏ` 找「你好」。候選字維持繁體，送出時才依設定轉換。
+
+- **Mac** 直接按 Return 送出首選。要挑其他候選字，先按 ↓ 再按 1–9。組字結束後，可在輸入法選單取消「智慧注音（可省略聲調）」切回原本的精確模式。
+- **iPhone** 點選候選字或按 ↵ 送出，長按空格切換繁簡。iPhone 記住上一次的輸出模式，Mac 可另為各 App 設定偏好。
 
 ## 在 Mac 安裝
 
 **Apple Silicon Mac · macOS 13 以上**（建置目標）
 
-1. [下載 WenInk v0.1.1 安裝檔（DMG，約 2.4 MB）](https://github.com/wenyenluan/WenInk/releases/download/v0.1.1/WenInk-0.1.dmg)，按兩下開啟。
+1. [下載 WenInk v0.2.0 安裝檔（DMG，約 4.2 MB）](https://github.com/wenyenluan/WenInk/releases/download/v0.2.0/WenInk-macOS-0.2.0.dmg)，按兩下開啟。
 2. 在 Finder 按 `⇧ ⌘ G`，輸入 `~/Library/Input Methods/`，按 Return。
 3. 將磁碟映像檔內的 `WenInk.app` 拖進剛開啟的資料夾。退出磁碟映像檔，登出再登入 macOS。
 4. 開啟「系統設定 → 鍵盤 → 文字輸入 → 編輯」，按「＋」，搜尋 `WenInk` 並加入「文言 WenInk 注音」。
 5. 從選單列切換到文言。按 **`⌃ ⌘ G`** 切換繁簡，按 **`⌃ ⌘ E`** 切換英文直通模式。
 
-> DMG 內的資料夾捷徑指向開發者的家目錄，請使用步驟 2 的路徑。目前版本尚未經 Apple 公證，macOS 可能顯示安全提示。
+> 目前版本尚未經 Apple 公證，macOS 可能顯示安全提示。
 
-[Mac 完整指南](Yen/README.md) · [Mac 版本紀錄](https://github.com/wenyenluan/WenInk/releases/tag/v0.1.1)
+[Mac 完整指南](Yen/README.md) · [Mac 版本紀錄](https://github.com/wenyenluan/WenInk/releases/tag/v0.2.0)
 
 ## 在 iPhone 安裝
 

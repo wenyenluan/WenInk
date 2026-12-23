@@ -1,7 +1,8 @@
 """Regenerate the offset index from the exact bundled data.txt with Python 3."""
 from pathlib import Path
 import struct
-root = Path(__file__).parent
+import sys
+root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
 tones = 'ˊˇˋ˙'
 def key(s):
     h = 2166136261
