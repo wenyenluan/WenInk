@@ -83,6 +83,13 @@ func runTests(_ folder: String) {
     check(smart.key("delete", simplified: false) == .mark && smart.preview == "ㄋㄧㄏ")
     smart.cancel()
     check(smart.key(" ", simplified: true) == .pass)
+    enter("eij")
+    check(smart.key("down", simplified: true) == .mark)
+    guard let slot = smart.visible.firstIndex(of: "國") else { fatalError("Missing correction") }
+    check(smart.key(String(slot+1), simplified: true) == .insert("国"))
+    enter("aa") // legitimate double initials should remain editable
+    check(smart.key("delete", simplified: true) == .mark && smart.preview == "ㄇ")
+    smart.cancel()
     let protected = "https://example.org/台灣?詞=國語 測試@例子.tw"
     check(smart.output("聯絡 " + protected, simplified: true) == "联络 " + protected)
     print("PASS • Mac smart input, mixed tones, initials, user phrases, app isolation and URL protection")

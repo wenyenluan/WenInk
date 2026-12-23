@@ -1,8 +1,10 @@
 # 文言 WenInk for macOS
 
-[回首頁](../README.md) · [iPhone 安裝指南](../iOS/README.md) · [macOS v0.2.0 更新說明](https://github.com/wenyenluan/WenInk/releases/tag/v0.2.0)
+[回首頁](../README.md) · [iPhone 安裝指南](../iOS/README.md) · [macOS v0.3.0 更新說明](../CHANGELOG.md)
 
 ## 智慧注音
+
+[v0.3.0 容錯說明](../CHANGELOG.md) · 試打 `ㄍㄛㄨ`，從候選中選「國」。打反、連按、漏掉介音或按到鄰鍵時，文言會提供建議，保留你原來的輸入。
 
 Mac 和 iPhone 都能直接連打 `ㄋㄧㄏㄠ`、混用聲調 `ㄋㄧˇㄏㄠ`，或用 `ㄋㄏ` 找「你好」。候選字維持繁體，送出時才依設定轉換。
 
@@ -13,7 +15,7 @@ Mac 和 iPhone 都能直接連打 `ㄋㄧㄏㄠ`、混用聲調 `ㄋㄧˇㄏㄠ`
 
 **Apple Silicon Mac · macOS 13 以上**（建置目標）
 
-1. [下載 WenInk v0.2.0 安裝檔（DMG，約 4.2 MB）](https://github.com/wenyenluan/WenInk/releases/download/v0.2.0/WenInk-macOS-0.2.0.dmg)，按兩下開啟。
+1. [前往 Releases 下載 Mac 安裝檔（DMG）](https://github.com/wenyenluan/WenInk/releases/latest)，按兩下開啟。
 2. 在 Finder 按 `⇧ ⌘ G`，輸入 `~/Library/Input Methods/`，按 Return。
 3. 將磁碟映像檔內的 `WenInk.app` 拖進剛開啟的資料夾。退出磁碟映像檔，登出再登入 macOS。
 4. 開啟「系統設定 → 鍵盤 → 文字輸入 → 編輯」，按「＋」，搜尋 `WenInk` 並加入「文言 WenInk 注音」。
@@ -61,7 +63,7 @@ Mac 和 iPhone 都能直接連打 `ㄋㄧㄏㄠ`、混用聲調 `ㄋㄧˇㄏㄠ`
 - 無 AI 模型依賴
 - 無背景網路服務
 - 可與小麥注音輸入法共存
-- DMG 安裝包約 4.2 MB
+- DMG 安裝包約 4.3 MB
 ---
 
 ## 📝 輸入效果
@@ -434,6 +436,10 @@ bash Yen/verify.sh
 ---
 
 ## 📋 版本紀錄
+
+### v0.3.0
+
+新增四種[智慧注音容錯建議](../CHANGELOG.md)，保留原有首選及精確模式。
 
 ### v0.2.0
 

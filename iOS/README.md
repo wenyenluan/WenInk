@@ -1,6 +1,6 @@
 # 文言 WenInk for iOS
 
-[回首頁](../README.md) · [Mac 安裝指南](../Yen/README.md) · [iOS v0.2.1 更新說明](CHANGELOG.md)
+[回首頁](../README.md) · [Mac 安裝指南](../Yen/README.md) · [iOS v0.3.0 更新說明](CHANGELOG.md)
 
 **iPhone 個人測試版，支援 iOS 16 以上。** 安裝後會有一個試打 App 和一套注音鍵盤。目前需透過 Mac 安裝，沒有通用 IPA。Mac 版的 DMG 無法安裝到 iPhone。
 

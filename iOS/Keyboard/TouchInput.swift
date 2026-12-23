@@ -98,6 +98,10 @@ final class TouchInput {
         best = predictions.first ?? ""
         var seen = Set<String>()
         words = ((personal[raw] ?? []) + predictions).filter { seen.insert($0).inserted }
+        let corrections = lex.suggestions(raw).filter { seen.insert($0).inserted }
+        // Reserve at most four preview slots. Return still uses the exact path.
+        words.insert(contentsOf: corrections.prefix(4), at: min(5, words.count))
+        words.append(contentsOf: corrections.dropFirst(4))
     }
 
     private func insert(_ word: String) -> Result {
@@ -168,7 +172,7 @@ private final class ReadingIndex {
         }
     }
 
-    private func matches(_ raw: String, initials: Bool) -> [Hit] {
+    private func matches(_ raw: String, initials: Bool, span: Range<Int>? = nil) -> [Hit] {
         let key = raw.filter { !Self.tones.contains($0) }
         guard !key.isEmpty else { return [] }
         let hash = key.utf8.reduce(UInt32(2166136261)) { ($0 ^ UInt32($1)) &* 16777619 }
@@ -186,23 +190,108 @@ private final class ReadingIndex {
             guard row.count == 3, let score = Double(row[2]) else { continue }
             var rest = raw[...]
             let parts = row[0].split(separator: "-")
+            var aligned = span == nil
             for part in parts {
                 let toned = Self.tones.contains(part.last!)
                 let sound = toned ? part.dropLast() : part
                 guard rest.hasPrefix(sound) else { rest = "!"; break }
+                if let span, raw.count - rest.count == span.lowerBound && sound.count == span.count {
+                    aligned = true
+                }
                 rest = rest.dropFirst(sound.count)
                 if let tone = rest.first, Self.tones.contains(tone) {
                     guard tone == (toned ? part.last! : "ˉ") else { rest = "!"; break }
                     rest = rest.dropFirst()
                 }
             }
-            if rest.isEmpty {
+            if rest.isEmpty && aligned {
                 result.append(Hit(word:String(row[1]),score:score))
             } else if initials && raw == key && String(parts.compactMap(\.first)) == key {
                 result.append(Hit(word:String(row[1]),score:score - 9))
             }
         }
         return result
+    }
+
+    // One edit per lookup. Never feed corrections back into the exact path or
+    // automatic commit. Tone markers are fixed boundaries, not editable keys.
+    private static let neighbors: [Character: [Character]] = {
+        var positions = [(Character, Int, Int)]()
+        for (row, keys) in TouchInput.rows.enumerated() {
+            for (col, ch) in keys.0.enumerated() where !tones.contains(ch) {
+                positions.append((ch, row, col * 10 + [0, 4, 7, 0][row]))
+            }
+        }
+        var result = [Character: [Character]]()
+        for (ch, y, x) in positions {
+            for (other, row, col) in positions where ch != other && abs(y-row) <= 1 && abs(x-col) <= 10 {
+                result[ch, default: []].append(other)
+            }
+        }
+        // ㄍ and ㄏ are two rows apart, explicitly support ㄋㄧㄍㄠ.
+        result["ㄍ", default: []].append("ㄏ")
+        result["ㄏ", default: []].append("ㄍ")
+        return result
+    }()
+
+    private static func kind(_ ch: Character) -> Int {
+        if ("ㄅ"..."ㄙ").contains(ch) { return 0 }
+        if "ㄧㄨㄩ".contains(ch) { return 1 }
+        if ("ㄚ"..."ㄦ").contains(ch) { return 2 }
+        return 3
+    }
+
+    func suggestions(_ raw: String) -> [String] {
+        // Limit work on long compositions to the final word.
+        guard raw.count >= 2 else { return [] }
+        let prefix = raw.count <= 12 ? "" : prefixes.keys.filter {
+            $0.count < raw.count - 1 && raw.count - $0.count <= 12 && raw.hasPrefix($0)
+        }.min(by: { $0.count < $1.count })
+        guard let prefix else { return [] }
+        let head = prefixes[prefix]?.word ?? ""
+        let input = Array(raw.dropFirst(prefix.count))
+        let kinds = input.map(Self.kind)
+        var visited = Set([String(input)])
+        var scores = [String: Double]()
+        func tryEdit(_ range: Range<Int>, _ replacement: [Character], cost: Double, syllable: Bool = false) {
+            var edited = input
+            edited.replaceSubrange(range, with: replacement)
+            let spelling = String(edited)
+            guard syllable || visited.insert(spelling).inserted else { return }
+            let span = syllable ? range.lowerBound..<(range.lowerBound + replacement.count) : nil
+            for hit in matches(spelling, initials: false, span: span) {
+                scores[hit.word] = max(scores[hit.word] ?? -.infinity, hit.score - cost + (syllable && range.count == 3 ? 5 : 0))
+            }
+        }
+        let allowNeighbors = input.count >= 3 && kinds.filter { $0 < 3 }.count >= 2
+        for i in input.indices where kinds[i] < 3 {
+            let ch = input[i]
+            if i > 0 && input[i-1] == ch {
+                tryEdit(i..<(i+1), [], cost: 0)
+            }
+            for length in [2, 3] where i + length <= input.count {
+                let range = i..<(i+length)
+                let slots = kinds[range]
+                guard !slots.contains(3), Set(slots).count == length else { continue }
+                let sorted = input[range].sorted { Self.kind($0) < Self.kind($1) }
+                if !input[range].elementsEqual(sorted) {
+                    tryEdit(range, sorted, cost: 0.3, syllable: true)
+                }
+                if length == 2 && kinds[i] == 0 && kinds[i+1] == 2 {
+                    for medial in "ㄧㄨㄩ" {
+                        tryEdit(range, [ch, medial, input[i+1]], cost: 1, syllable: true)
+                    }
+                }
+            }
+            if allowNeighbors {
+                for nearby in Self.neighbors[ch] ?? [] {
+                    tryEdit(i..<(i+1), [nearby], cost: 2)
+                }
+            }
+        }
+        return scores.keys.sorted {
+            scores[$0]! == scores[$1]! ? $0 < $1 : scores[$0]! > scores[$1]!
+        }.prefix(12).map { head + $0 }
     }
 
     // Keep the best path up to each boundary and rank alternate endings.

@@ -48,3 +48,25 @@ for s in ["ㄨㄧㄕㄖㄈ","ㄨㄣㄧㄢㄕㄨㄖㄨㄈㄚ","ㄋㄧ"] {
     pad.reset()
 }
 print("PASS • toneless, mixed tones, initials and custom suggestions")
+
+func suggestions(_ raw: String) -> [String] {
+    pad.reset()
+    type(raw)
+    precondition(pad.raw == raw)
+    return pad.words
+}
+for keys in ["ㄍㄛㄨ", "ㄨㄍㄛ", "ㄨㄛㄍ", "ㄛㄍㄨ", "ㄛㄨㄍ", "ㄍㄛ", "ㄍㄛㄨˊ", "ㄍㄛˊ"] {
+    precondition(suggestions(keys).prefix(9).contains("國"), keys)
+}
+for keys in ["ㄋㄋㄧㄏㄠ", "ㄋㄧㄍㄠ", "ㄋㄧㄎㄠ"] {
+    precondition(suggestions(keys).prefix(9).contains("你好"), keys)
+    precondition(pad.marked != "你好")
+}
+precondition(suggestions("ㄚㄧ").first == "阿姨")
+precondition(!suggestions("ㄍㄛㄨˋ").contains("國"))
+precondition(suggestions("ㄍㄛㄨˊ").contains("國") && !pad.words.contains("過"))
+precondition(pad.tap(.delete) == .update && pad.raw == "ㄍㄛㄨ")
+precondition(pad.tap(.candidate(pad.candidates.firstIndex(of: "國")!)) == .insert("国"))
+precondition(suggestions("ㄨㄛㄍ").first == "國" && pad.tap(.enter) == .invalid)
+precondition(pad.tap(.cancel) == .update && pad.raw.isEmpty)
+print("PASS • reordered keys, repeats, missing medial, neighbor, tones and explicit confirmation")
