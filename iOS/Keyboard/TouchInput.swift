@@ -14,7 +14,7 @@ final class TouchInput {
 
     private let session: Session
     private let lex: ReadingIndex
-    private var raw = ""
+    private(set) var raw = ""
     private var words = [String]()
     private var best = ""
     private var personal = [String: [String]]()

@@ -3,7 +3,7 @@
 
 一款為 macOS 打造，輕量、純粹、重視隱私的注音輸入法。
 
-**iOS v0.2.0 免聲調注音** · [鍵盤與真機安裝指南](iOS/README.md) · [版本更新說明](iOS/CHANGELOG.md)
+**iOS v0.2.1 免聲調注音** · [鍵盤與真機安裝指南](iOS/README.md) · [版本更新說明](iOS/CHANGELOG.md)
 
 以下下載、快捷鍵與測試結果適用於 macOS 版。
 
