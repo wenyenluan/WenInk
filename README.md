@@ -106,26 +106,27 @@ Mac 和 iPhone 都能直接連打 `ㄋㄧㄏㄠ`、混用聲調 `ㄋㄧˇㄏㄠ`
 
 因為有前人的累積與無私分享，才讓我有機會站在這些成果之上，打造一款符合自己需求的輸入法。
 
-文言 WenInk 正是在這份珍貴的開源成果之上誕生的。
+文言沿用小麥注音的注音解析元件 Mandarin、組字引擎 Gramambular2 與詞庫。特別感謝 Lukhnos Liu、小麥注音團隊，以及長年參與詞庫校訂的每一位貢獻者。
 
-衷心感謝每一位為中文輸入體驗默默付出的開發者。
+[小麥注音官方網站](https://mcbopomofo.openvanilla.org/) · [MIT 授權](LICENSE.txt)
 
-- 專案名稱：[McBopomofo 小麥注音輸入法](https://github.com/openvanilla/McBopomofo)
-- 官方網站：[小麥注音輸入法](https://mcbopomofo.openvanilla.org/)
-- 授權方式：MIT License
+### twngrams 台灣華語詞組統計
 
-### OpenCC
+感謝 Den Patin 整理並公開 [twngrams v1.0.0（2026）](https://doi.org/10.57967/hf/12436)。省略聲調時，「好想」和「好像」的注音相同。有了台灣網站上相鄰兩個詞、三個詞的搭配統計，文言就能參考後面接的是什麼詞，調整候選順序。
 
-感謝 [OpenCC（Open Chinese Convert）](https://github.com/BYVoid/OpenCC) 開源專案提供優秀的繁簡中文轉換技術。
+YL 將原始統計篩選、合併不同斷詞方式的結果，再把次數分級壓縮，製成 Mac 與 iPhone 共用的離線搭配表。原始資料與改編表均採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權。[資料來源與改編說明](Yen/Notices/twngrams.txt)
 
-讓文言能夠在完全離線的環境下完成繁簡中文轉換，同時兼顧使用便利性與個人隱私。
+### OpenCC 與繁簡轉換詞典
 
-- 專案名稱：[OpenCC](https://github.com/BYVoid/OpenCC)
-- 授權方式：Apache License 2.0
+感謝以下開發者與貢獻者，讓文言能在裝置上完成繁簡轉換，保留繁體候選字，選字送出時再依設定轉成簡體。
+
+- [OpenCC](https://github.com/BYVoid/OpenCC) 由 Carbo Kuo 與社群共同開發。文言使用其轉換引擎，並在整理候選詞庫時使用其字形對照表。[Apache 2.0 授權](Yen/Notices/OpenCC.txt)
+- [SwiftyOpenCC](https://github.com/ddddxxx/SwiftyOpenCC) 由 DengXiang 開發。文言取用專案收錄的 OpenCC 單字與詞組轉換詞典（`TSCharacters.ocd2`、`TSPhrases.ocd2`）。[MIT 授權](Yen/Notices/SwiftyOpenCC.txt)
+- [MARISA Trie](https://github.com/s-yata/marisa-trie) 由 Susumu Yata 開發。OpenCC 透過這套工具查詢壓縮詞典。文言採用其 [BSD 2-Clause 授權](Yen/Notices/Marisa.md)。
 
 ### 開源社群
 
-同時感謝所有為本專案提供技術基礎的開源專案及貢獻者。
+文言也保留了[小麥注音原始致謝](ACKNOWLEDGEMENTS.md)，包括 Stephen Celis 的 SQLite.swift 與 But Ko 的注音 IVS 字型規格及國字讀音整理檔。這份清單涵蓋上游專案，部分項目未打包進文言。
 
 開源最令人感動的地方，是一個人曾經花費無數時間解決的問題，能夠成為另一個人實現想法的起點。
 
@@ -137,7 +138,7 @@ Mac 和 iPhone 都能直接連打 `ㄋㄧㄏㄠ`、混用聲調 `ㄋㄧˇㄏㄠ`
 
 本專案採用 [MIT License](LICENSE.txt) 授權。
 
-原始專案及第三方開源程式庫的著作權與授權聲明均予以保留，各自遵循其原有授權條款。
+第三方程式庫、詞典與語料各自遵循原授權。完整聲明請見 [macOS 授權文件](Yen/Notices/) 與 [iOS 授權文件](iOS/Resources/Notices.txt)。
 
 ---
 
