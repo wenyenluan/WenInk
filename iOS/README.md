@@ -1,20 +1,41 @@
 # 文言 WenInk for iOS
 
-[版本更新說明](CHANGELOG.md) · iOS 16 以上 · v0.2.1 個人測試版
+[回首頁](../README.md) · [Mac 安裝指南](../Yen/README.md) · [iOS v0.2.1 更新說明](CHANGELOG.md)
 
-包含試打 App 和獨立的注音鍵盤擴充套件。完整專案需連同根目錄的 Yen、Source 一起取得。請用自己的帳號簽署安裝，沒有通用 IPA，macOS 的 DMG 不能裝到 iPhone。
+**iPhone 個人測試版，支援 iOS 16 以上。** 安裝後會有一個試打 App 和一套注音鍵盤。目前需透過 Mac 安裝，沒有通用 IPA。Mac 版的 DMG 無法安裝到 iPhone。
 
-## 在自己的 iPhone 試用
+## 用 Xcode 安裝
 
-1. 在 Mac 安裝支援手機系統版本的完整 Xcode，開啟一次完成元件安裝。在 Xcode 的 Settings → Accounts 登入自己的 Apple 帳號。
-2. 下載整個倉庫，開啟 [WenInk.xcodeproj](WenInk.xcodeproj)。在 WenInk 和 WenInkKeyboard 兩個 Target 的 Signing & Capabilities 選同一個 Team 並使用自動簽署。若識別碼已被使用，在 Project → Build Settings 搜尋 WENINK_ID，將 Debug 和 Release 改成相同的個人唯一識別碼，擴充套件會自動加上 .keyboard。
-3. 接上 iPhone，依系統提示信任電腦、啟用開發者模式。選 WenInk scheme 和該手機，按 ⌘R。若採用個人簽署，到期後需重新建置安裝。
-4. 開啟「設定 → 一般 → 鍵盤 → 鍵盤 → 新增鍵盤」，選文言 WenInk。保持「允許完整取用」關閉。
-5. 到文言的試打欄長按地球鍵，切換到文言。第三方鍵盤在部分 App 和密碼欄位可能無法使用。
+### 1. 在 Mac 準備專案
+
+1. 安裝支援你手機系統版本的完整 Xcode，首次開啟時完成元件安裝。在 Xcode → Settings → Apple Accounts（或 Accounts）登入自己的 Apple 帳號。
+2. [下載完整專案 ZIP](https://github.com/wenyenluan/WenInk/archive/refs/heads/main.zip) 並解壓縮。請保留根目錄的 `Yen` 和 `Source`，鍵盤會用到這些檔案。
+3. 在解壓縮後的資料夾中開啟 `iOS/WenInk.xcodeproj`。
+
+### 2. 設定簽署
+
+1. 點選 Xcode 左側的 WenInk 專案，在 **TARGETS** 依序選取 `WenInk` 和 `WenInkKeyboard`。
+2. 在兩者的 **Signing & Capabilities** 勾選 **Automatically manage signing**，並選同一個 **Team**。個人帳號可選自己的 Personal Team。
+3. 如果提示識別碼已被使用，選 **PROJECT → WenInk → Build Settings**，搜尋 `WENINK_ID`。將 Debug 和 Release 設為同一個專屬識別碼，例如把 `com.yourname.WenInk` 的 `yourname` 換成自己的唯一代號。鍵盤會自動加上 `.keyboard`。
+
+### 3. 安裝到手機
+
+1. 接上 iPhone 並解鎖，依提示信任這台 Mac。若系統要求，請到「設定 → 隱私權與安全性 → 開發者模式（Developer Mode）」開啟，並依提示重新啟動及確認。
+2. 在 Xcode 上方選擇 `WenInk` 和你的 iPhone，按 `⌘ R`。看到手機開啟文言試打 App 後，接著加入鍵盤。
+
+### 4. 加入鍵盤並試打
+
+1. 在 iPhone 開啟「設定 → 一般 → 鍵盤 → 鍵盤 → 新增鍵盤」，選「文言 WenInk」。保持「允許完整取用」關閉。
+2. 點試打欄，長按地球鍵切換到文言。長按空格鍵可切換繁簡，右下角會顯示「繁」或「簡」。部分 App 和密碼欄位可能無法使用第三方鍵盤。
+
+## 更新或移除
+
+- **更新或個人簽署到期**：使用原本的 Team 和 `WENINK_ID`，重新接上手機並按 `⌘ R`。更新時請先下載最新完整專案。
+- **移除**：在「設定 → 一般 → 鍵盤 → 鍵盤」點「編輯」移除文言，再刪除文言 App。
 
 ## 免聲調輸入
 
-直接輸入「ㄋㄧㄏㄠ」或「ㄊㄞㄨㄢ」。候選列可左右滑動，也可用箭頭翻頁。短按空格鍵指定第一聲，其他聲調直接點選。按 ↵ 確認整句。若要選用個人建議，直接點候選詞。刪除一次退回一個符號。
+直接輸入「ㄋㄧㄏㄠ」或「ㄊㄞㄨㄢ」。候選列可左右滑動，也可點下箭頭展開候選列。短按空格鍵指定第一聲，其他聲調直接點選。按 ↵ 確認整句。若要選用個人建議，直接點候選詞。刪除一次退回一個符號。
 
 只在記憶體中處理 iOS 提供且輸入與輸出不同的詞條。可比對注音快捷碼，也會為可辨識的中文詞組建立全注音及首碼索引。系統未提供的詞條無法使用。沒有英文字母鍵，不能直接打英文快捷碼。多音字採用高頻讀音，可能與預期不同。新增文字替代後若未出現，請重新載入鍵盤。
 
