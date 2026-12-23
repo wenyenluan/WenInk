@@ -17,7 +17,7 @@ mkdir -p "$contents/MacOS" "$res/Notices" "$res/en.lproj" "$res/zh-Hant.lproj"
 cp Yen/Info.plist "$contents/"
 python3 Yen/filter.py "$res/data.txt"
 python3 iOS/Resources/index.py "$res"
-cp Yen/OpenCC/*.ocd2 Yen/Icons/WenInk*.tiff "$res/"
+cp iOS/Resources/wenink_context.idx iOS/Resources/wenink_*.txt Yen/OpenCC/*.ocd2 Yen/Icons/WenInk*.tiff "$res/"
 cp LICENSE.txt ACKNOWLEDGEMENTS.md Yen/Notices/* "$res/Notices/"
 grep -h '^// Copyright' Source/Engine/{,gramambular2/,Mandarin/}*.{h,cpp} | sort -u > "$res/Notices/Engine.txt"
 for lang in en zh-Hant; do

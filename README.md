@@ -6,19 +6,21 @@
 
 | 你的裝置 | 安裝方式 | 切換繁簡 |
 | --- | --- | --- |
-| **Mac** · macOS v0.3.0 | [Mac 發行版本](https://github.com/wenyenluan/WenInk/releases/latest) · [安裝步驟](#在-mac-安裝) | 按 `⌃ ⌘ G` |
-| **iPhone** · iOS v0.3.0 測試版 | [用 Mac 和 Xcode 安裝](iOS/README.md) | 長按空格鍵 |
+| **Mac** · macOS v0.3.5 | [Mac 發行版本](https://github.com/wenyenluan/WenInk/releases/latest) · [安裝步驟](#在-mac-安裝) | 按 `⌃ ⌘ G` |
+| **iPhone** · iOS v0.3.5 測試版 | [用 Mac 和 Xcode 安裝](iOS/README.md) | 長按空格鍵 |
 
 **只有 iPhone 也能安裝嗎？** 目前需要在 Mac 上用 Xcode 簽署並安裝，尚未提供 App Store 或 TestFlight 下載。GitHub Releases 裡的 DMG 僅供 Mac 使用。
 
 ## 智慧注音
 
-[v0.3.0 容錯說明](CHANGELOG.md) · 試打 `ㄍㄛㄨ`，從候選中選「國」。打反、連按、漏掉介音或按到鄰鍵時，文言會提供建議，保留你原來的輸入。
+[v0.3.5 更新說明](CHANGELOG.md) · 試打 `ㄍㄛㄨ`，從候選中選「國」。打反、連按、漏掉介音或按到鄰鍵時，文言會提供建議，保留你原來的輸入。
 
 Mac 和 iPhone 都能直接連打 `ㄋㄧㄏㄠ`、混用聲調 `ㄋㄧˇㄏㄠ`，或用 `ㄋㄏ` 找「你好」。候選字維持繁體，送出時才依設定轉換。
 
 - **Mac** 直接按 Return 送出首選。要挑其他候選字，先按 ↓ 再按 1–9。組字結束後，可在輸入法選單取消「智慧注音（可省略聲調）」切回原本的精確模式。
 - **iPhone** 點選候選字或按 ↵ 送出，長按空格切換繁簡。iPhone 記住上一次的輸出模式，Mac 可另為各 App 設定偏好。
+
+智慧注音單次最多可輸入 128 個注音符號，聲調也算一個符號。輸入「遊戲回血」或「說話詼諧」時，前面的詞會幫助選字。簡體模式可將「當著」轉為「当着」，並保留「著作」。
 
 ## 在 Mac 安裝
 

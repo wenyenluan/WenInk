@@ -1,0 +1,9 @@
+
+WenInk context table (wenink_context.idx)
+Derived by YL from Den Patin (2026), twngrams: Taiwanese Mandarin web
+n-grams, version 1.0.0, https://doi.org/10.57967/hf/12436
+https://huggingface.co/datasets/taiwan-corpora/twngrams/tree/v1.0.0
+Source and adapted table licensed under CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+Changes: vocabulary and operator-count filtering, merging tokenizations,
+quantizing counts and binary encoding. No endorsement implied.

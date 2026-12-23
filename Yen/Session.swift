@@ -21,6 +21,7 @@ final class Session {
     private(set) var index = 0
     private var pad: TouchInput?
     private(set) var selecting = false
+    func setNumberContext(_ value: Bool) { pad?.followsNumber = value }
     var predicting: Bool { pad != nil }
     var marked: String { pad?.marked ?? (grid.text + grid.reading) }
     var preview: String? { pad?.raw }

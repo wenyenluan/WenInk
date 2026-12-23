@@ -7,6 +7,7 @@
 #include "McBopomofoLM.h"
 #include "gramambular2/reading_grid.h"
 #include "MarisaDict.hpp"
+#include "TextDict.hpp"
 #include "MaxMatchSegmentation.hpp"
 #include "Converter.hpp"
 #include "ConversionChain.hpp"
@@ -89,6 +90,7 @@ static NSString *stringFrom(const std::string &s) {
 // Mirror OpenCC t2s.json with bundled dictionaries and no configuration search.
 @implementation YTConverter {
     std::unique_ptr<opencc::Converter> converter;
+    std::unique_ptr<opencc::Conversion> variants;
 }
 - (instancetype)initWithFolder:(NSString *)folder {
     using namespace opencc;
@@ -98,6 +100,9 @@ static NSString *stringFrom(const std::string &s) {
                 return SerializableDict::NewFromFile<MarisaDict>(
                     [folder stringByAppendingPathComponent:file].fileSystemRepresentation);
             };
+            auto path = [folder stringByAppendingPathComponent:@"wenink_variants.txt"];
+            variants = std::make_unique<Conversion>(
+                SerializableDict::NewFromFile<TextDict>(path.fileSystemRepresentation));
             auto phrases = load(@"TSPhrases.ocd2");
             auto group = std::make_shared<DictGroup>(std::list<DictPtr>{phrases, load(@"TSCharacters.ocd2")});
             auto chain = std::make_shared<ConversionChain>(
@@ -110,7 +115,10 @@ static NSString *stringFrom(const std::string &s) {
 }
 - (NSString *)simplify:(NSString *)text {
     try {
-        NSString *result = stringFrom(converter->Convert(text.UTF8String));
+        // Normalize Taiwan variants before OpenCC segments the simplified output.
+        const char *source = text.UTF8String;
+        NSString *result = stringFrom([text containsString:@"著"]
+            ? converter->Convert(variants->Convert(source)) : converter->Convert(source));
         return result.length ? result : text;
     } catch (...) { return text; }
 }

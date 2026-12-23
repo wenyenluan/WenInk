@@ -1,6 +1,6 @@
 # 文言 WenInk for macOS
 
-[回首頁](../README.md) · [iPhone 安裝指南](../iOS/README.md) · [macOS v0.3.0 更新說明](../CHANGELOG.md)
+[回首頁](../README.md) · [iPhone 安裝指南](../iOS/README.md) · [macOS v0.3.5 更新說明](../CHANGELOG.md)
 
 ## 智慧注音
 
@@ -436,6 +436,10 @@ bash Yen/verify.sh
 ---
 
 ## 📋 版本紀錄
+
+### v0.3.1 · 免聲調連打選詞
+
+改善口語與商務詞彙斷詞，保留原操作與離線處理。[更新說明](../CHANGELOG.md)
 
 ### v0.3.0
 

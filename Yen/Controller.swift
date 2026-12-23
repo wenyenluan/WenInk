@@ -153,6 +153,14 @@ final class WenInkController: IMKInputController {
         let keys: [UInt16:String] = [36:"return",76:"return",53:"escape",51:"delete",123:"left",
                                      124:"right",125:"down",126:"up",116:"previous",121:"next"]
         guard let k = keys[event.keyCode] ?? event.characters, !k.isEmpty else { return false }
+        // Only check the preceding character when starting ㄨ (e.g. 3碗).
+        if session.preview == "", k == TouchInput.keys["ㄨ"] {
+            let cursor = input.selectedRange().location
+            if cursor != NSNotFound, cursor > 0 {
+                let range = NSRange(location: cursor - 1, length: 1)
+                session.setNumberContext(input.attributedSubstring(from: range)?.string.last?.isNumber == true)
+            }
+        }
         return deliver(session.key(k, simplified: mode.simplified), to: input)
     }
 }

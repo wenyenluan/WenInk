@@ -70,3 +70,51 @@ precondition(pad.tap(.candidate(pad.candidates.firstIndex(of: "國")!)) == .inse
 precondition(suggestions("ㄨㄛㄍ").first == "國" && pad.tap(.enter) == .invalid)
 precondition(pad.tap(.cancel) == .update && pad.raw.isEmpty)
 print("PASS • reordered keys, repeats, missing medial, neighbor, tones and explicit confirmation")
+
+let fixtures = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+func lines(_ path: URL) -> [Substring] {
+    try! String(contentsOf: path, encoding: .utf8).split(separator: "\n")
+}
+pad.simplified = false
+for line in lines(fixtures.appendingPathComponent("Context.txt")) {
+    let fields = line.split(separator: " ")
+    pad.reset()
+    pad.followsNumber = fields.count == 3
+    type(String(fields[0]))
+    precondition(pad.marked == fields[1], String(line))
+}
+let converter = Session(folder: folder)!
+let expected = Dictionary(uniqueKeysWithValues: lines(fixtures.appendingPathComponent("ModernExpected.tsv")).map {
+    let pair = $0.split(separator: "\t")
+    return (String(pair[0]), String(pair[1]))
+})
+var checked = Set<String>()
+for line in lines(URL(fileURLWithPath: folder + "/wenink_modern.txt")) {
+    let row = line.split(separator: "\t")
+    let word = String(row[1])
+    precondition(checked.insert(word).inserted && converter.output(word, simplified: true) == expected[word], word)
+    if row[0] == "3" {
+        precondition(suggestions(row[3].replacingOccurrences(of: "-", with: "")).contains(word), word)
+    }
+}
+precondition(checked.count == expected.count)
+pad.reset()
+type(String(repeating: "ㄚ", count: 128))
+precondition(pad.tap(.character("ㄚ")) == .invalid && pad.tap(.space) == .invalid)
+for _ in 0..<15 { precondition(pad.tap(.delete) == .update) }
+type("ㄋㄧㄏㄠ")
+precondition(pad.raw.count == 117 && pad.marked.hasSuffix("你好"))
+pad.reset()
+print("PASS • context, conversion, slang candidates, 128-symbol limit and delete/retype")
+
+for (traditional, simplified) in [
+    ("當著大家的面", "当着大家的面"),
+    ("看著書，拿著筆", "看着书，拿着笔"),
+    ("著名的原著與學術著作", "著名的原著与学术著作"),
+    ("拿著 https://example.org/看著", "拿着 https://example.org/看著"),
+    ("看著 test@example.com 和 12:30", "看着 test@example.com 和 12:30")
+] {
+    precondition(converter.output(traditional, simplified: false) == traditional)
+    precondition(converter.output(traditional, simplified: true) == simplified, traditional)
+}
+print("PASS • Taiwan variants, literary terms and protected URLs")

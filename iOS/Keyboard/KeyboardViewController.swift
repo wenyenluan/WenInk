@@ -168,6 +168,9 @@ final class KeyboardViewController: UIInputViewController {
 
     private func send(_ tap: TouchInput.Tap) {
         guard let pad else { return }
+        if pad.raw.isEmpty, case .character("ㄨ") = tap {
+            pad.followsNumber = textDocumentProxy.documentContextBeforeInput?.last?.isNumber == true
+        }
         let result = pad.tap(tap)
         if case .toggle = tap { UserDefaults.standard.set(pad.simplified, forKey: preference) }
         switch result {
