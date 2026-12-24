@@ -158,13 +158,12 @@ GitHub：[ @wenyenluan](https://github.com/wenyenluan)
 
 **繁體思考，繁簡自由輸出。**
 
-
-🔍 Keywords
-注音輸入法、智慧注音、免聲調注音、繁轉簡輸入法、繁體輸入簡體輸出、Mac 注音輸入法、iPhone 注音鍵盤、台灣注音、離線輸入法、小麥注音、文言輸入法
-Zhuyin Keyboard, Bopomofo Input Method, Taiwanese Mandarin Keyboard, Traditional to Simplified Chinese, Chinese IME for macOS, iOS Chinese Keyboard, Offline Chinese Input Method, Privacy-First Keyboard, OpenCC, McBopomofo, WenInk
-
 讓輸入回歸簡單，讓文字自由表達。
 
 Made with ❤️ for Traditional Chinese Users.
 
 </div>
+
+🔍 Keywords
+注音輸入法、智慧注音、免聲調注音、繁轉簡輸入法、繁體輸入簡體輸出、Mac 注音輸入法、iPhone 注音鍵盤、台灣注音、離線輸入法、小麥注音、文言輸入法
+Zhuyin Keyboard, Bopomofo Input Method, Taiwanese Mandarin Keyboard, Traditional to Simplified Chinese, Chinese IME for macOS, iOS Chinese Keyboard, Offline Chinese Input Method, Privacy-First Keyboard, OpenCC, McBopomofo, WenInk
